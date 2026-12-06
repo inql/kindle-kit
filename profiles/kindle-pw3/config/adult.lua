@@ -12,6 +12,9 @@ return {
         home_dir = "/mnt/us/documents/Books",
         full_refresh_count = -1,   -- chosen on the device: full refresh every chapter
         plugins_disabled = S.replace({ autowarmth = true }),
+        -- Highlights export (built-in exporter): Markdown into koreader/clipboard.
+        -- Not in documents/, or the files would show up as books in the Library.
+        exporter = { markdown = { enabled = true } },
     },
     gestures = {
         tap_left_bottom_corner = S.replace({ night_mode = true }),
