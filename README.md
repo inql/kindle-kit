@@ -14,6 +14,7 @@ Tested, scripted KOReader setups for e-readers, one profile per device.
 | `deploy.sh <profile>` | Back up, install, apply, check, eject |
 | `tools/apply.lua` | Merge a profile's `config/` into a device root; `--check` lists changes only |
 | `tools/fetch.sh` | Download pinned files from a `vendor.lock` into `.cache/` |
+| `tools/plugins.lua` | Plugin catalog: validate, resolve the user's choice, plan per setup |
 | `lib/kk/` | Shared Lua library (settings load, merge, diff, save) |
 | `vendor.lock` | Shared test tools: desktop KOReader for the e2e runs |
 | `tests/unit` | busted specs for the shared code |
@@ -22,6 +23,7 @@ Tested, scripted KOReader setups for e-readers, one profile per device.
 | `profiles/<name>/config/` | Wanted settings per setup, merged into the device files |
 | `profiles/<name>/device/` | Files copied to the device as they are |
 | `profiles/<name>/vendor.lock` | Pinned plugins for that device |
+| `profiles/<name>/plugins.lua` | Plugin catalog for the picker (`kindle-pw3`; other profiles list `KK_PLUGINS` in `profile.sh`) |
 | `profiles/<name>/tests/` | Profile unit specs, e2e run, device settings snapshot |
 
 For `kindle-pw3`: `config/` has `common`, `adult`, `kids`; `device/` has the
@@ -38,6 +40,32 @@ busted                            # unit tests, all profiles
 ```
 
 Backups go to `~/kindle-backups/` for `kindle-pw3` (set `KK_BACKUP_DIR` to change).
+
+### Picking plugins (kindle-pw3)
+
+```sh
+./deploy.sh kindle-pw3 --pick                    # numbered list, a number switches a plugin on/off
+./deploy.sh kindle-pw3 --with storefront --without sudokuplus
+```
+
+The choice is saved as `plugins = { ... }` in `config/local.lua`; with no
+`plugins` key the catalog defaults apply. `--check` also prints the plugin plan
+(install, update, keep, disable, skip). `plugins.lua` lists each plugin:
+
+- `required` plugins (ZenOS) are always installed and not in the picker.
+- `modes`: the setups a plugin runs in. It is in `plugins_disabled` in every
+  other setup, so Sudoku+ and Storefront never run in kids mode.
+- `owner = "pinned"`: deploy.sh installs the zip from `vendor.lock` and
+  reinstalls it when the pin changes (stamp `.kk-sha256`).
+- `owner = "device"`: deploy.sh installs it once when the folder is missing
+  (stamp `.kk-owner`) and then never touches it. Updates come from Storefront on
+  the device.
+- Unpicking a plugin disables it in all setups. Its folder and settings stay.
+- `config`: changes to a setup's config made only when the plugin is picked
+  (the Sudoku Controls button).
+
+Storefront (adult, device-owned, default on) opens from the Tools menu. It can
+install and update other plugins on the device.
 
 ## How the kindle-pw3 modes work
 
@@ -107,7 +135,7 @@ KOReader wiki, "Alternative Manual Installation Method based on NickelMenu":
 
 ## Private files (not in git)
 
-- `profiles/<name>/config/local.lua`: OPDS URL, copy from `local.example.lua` next to it.
+- `profiles/<name>/config/local.lua`: OPDS URL and the plugin choice, copy from `local.example.lua` next to it.
 - `koreader/kids-pin.txt`: the PIN digits.
 - `koreader/owner.txt`: owner name and phone for the sleep screen (planned).
 

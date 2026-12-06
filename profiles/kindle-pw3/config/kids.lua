@@ -24,7 +24,7 @@ return {
         default_highlight_action = "nothing",
         end_document_auto_mark = true,   -- the last page marks the book finished: big star (2-kids-stars.lua)
         night_full_refresh_count = 6,
-        plugins_disabled = S.replace({ autowarmth = true, sudokuplus = true }),
+        plugins_disabled = S.replace({ autowarmth = true }),   -- plus plugins.lua: all not made for kids
         screensaver_type = "cover",
         show_hidden = false,
         show_unsupported = false,

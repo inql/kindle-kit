@@ -26,7 +26,15 @@ echo "$PIN" > "$ROOT/koreader/kids-pin.txt"
 
 DUMP="$ROOT/documents/KPPMainAppV2_1_test_crash_Dec_06_15.09.03_2026.txt"
 echo dump > "$DUMP"; echo dump > "${DUMP%.txt}.tgz"; mkdir -p "${DUMP%.txt}.sdr"
-KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh kindle-pw3 --no-eject >"$E/out/deploy.txt"
+# Plugin choice: Storefront in, Sudoku+ out, saved in a test local.lua.
+export KK_LOCAL=$E/local.lua
+KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh kindle-pw3 --no-eject --with storefront --without sudokuplus \
+    >"$E/out/deploy.txt"
+PLUG=$ROOT/koreader/plugins
+echo "-- changed on the device" >> "$PLUG/storefront.koplugin/main.lua"
+KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh kindle-pw3 --no-eject >"$E/out/deploy2.txt"
+KK_ROOT=$ROOT ./deploy.sh kindle-pw3 --check >"$E/out/check.txt"
+printf '1\n\n' | KK_ROOT=$ROOT ./deploy.sh kindle-pw3 --check --pick >"$E/out/pick.txt"
 luajit $T/e2e/prepare.lua "$ROOT"
 for d in koreader koreader-kids; do cp $T/e2e/2-zz-e2e.lua "$ROOT/$d/patches/"; done
 
@@ -43,6 +51,27 @@ cd "$REPO"
 
 fail=0
 check() { if grep -q -- "$1" "$E/out/log.txt"; then echo "ok   $2"; else echo "FAIL $2"; fail=1; fi; }
+checkf() { if grep -q -- "$2" "$E/out/$1"; then echo "ok   $3"; else echo "FAIL $3"; fail=1; fi; }
+nocheckf() { if grep -q -- "$2" "$E/out/$1"; then echo "FAIL $3"; fail=1; else echo "ok   $3"; fi; }
+checkf deploy.txt "install storefront.koplugin (device)" "deploy --with installs Storefront"
+if [ -f "$PLUG/storefront.koplugin/.kk-owner" ] && [ ! -d "$PLUG/sudokuplus.koplugin" ]; then
+    echo "ok   Storefront stamped device-owned, Sudoku+ not installed"
+else
+    echo "FAIL Storefront stamped device-owned, Sudoku+ not installed"; fail=1
+fi
+if grep -q 'plugins = { "zenos", "storefront" }' "$KK_LOCAL"; then echo "ok   choice saved in local.lua"
+else echo "FAIL choice saved in local.lua"; fail=1; fi
+nocheckf deploy2.txt "install " "second deploy installs nothing"
+if grep -q "changed on the device" "$PLUG/storefront.koplugin/main.lua"; then echo "ok   deploy keeps a changed device-owned plugin"
+else echo "FAIL deploy keeps a changed device-owned plugin"; fail=1; fi
+checkf check.txt "plugin storefront (device): keep" "--check shows the plugin plan"
+checkf check.txt "plugin sudokuplus (pinned): skip" "--check: saved choice keeps Sudoku+ out"
+checkf pick.txt "1 \[ \] Sudoku+" "--pick lists the optional plugins"
+checkf pick.txt "plugin sudokuplus (pinned): install" "--pick switches a plugin on"
+check "storefront-loaded adult true" "Storefront runs in adult"
+check "storefront-loaded kids false" "Storefront is off in kids"
+if grep -q cb_sudoku "$ROOT/koreader/settings/ZenOS/config.lua"; then echo "FAIL no Sudoku button without Sudoku+"; fail=1
+else echo "ok   no Sudoku button without Sudoku+"; fi
 if ls "$ROOT"/documents/KPPMainApp* >/dev/null 2>&1; then echo "FAIL deploy deletes Kindle crash dumps"; fail=1; else echo "ok   deploy deletes Kindle crash dumps"; fi
 check "run 1 mode kids" "starts in kids mode"
 check "shot exit-pin dialog Enter PIN to exit" "Exit asks for the PIN"

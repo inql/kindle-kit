@@ -89,6 +89,7 @@ local function stars_steps(done)
 end
 
 later(8, function()
+    L("storefront-loaded", kids and "kids" or "adult", tostring(fm().storefront ~= nil))
     if kids and n == 1 then
         local stars = package.loaded["kk/stars"]
         local seen = stars.read_seconds()
