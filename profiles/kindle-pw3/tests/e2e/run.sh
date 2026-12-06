@@ -54,6 +54,16 @@ if grep -aq "Kindle UI exited: blanket - repaint" "$E/out/koreader.txt"; then ec
 else echo "FAIL start patch repaints when the Kindle UI exits"; fail=1; fi
 if grep -aqE "kk-start: [0-9]+s resume true (reused|rebuilt)" "$E/out/koreader.txt"; then echo "ok   start patch redraws a stale home page"
 else echo "FAIL start patch redraws a stale home page"; fail=1; fi
+check "stars-run1-total 1" "15 min of reading gives a star"
+check "stars-kept true" "stars survive a restart and adult mode"
+check "stars-at-899 0" "no star before 15 min"
+check "stars-at-900 1 toast .* You earned a star! (" "star toast at 15 min"
+check "stars-db-reset 0 total 1" "a smaller stats DB total takes no stars away"
+check "stars-after-reset 2" "reading after a DB reset still counts"
+check "stars-bar ok" "status bar item shows the total"
+check "stars-finished 5 big true" "finished book gives 5 stars and the big star"
+check "stars-finished-again 5" "a book pays only once"
+check "stars-big-closed true" "tap closes the big star"
 check "adult-sees-kids" "adult home lists the Kids folder"
 check "bedtime-locked true" "bedtime lock covers the kids screen"
 check "bedtime-tap-opened-book false" "bedtime lock blocks taps on books"
@@ -65,7 +75,7 @@ else
 fi
 check "kids-home $ROOT/documents/Books/Kids" "kids settings stay in the kids setup"
 
-if grep -a -E "stack traceback|feature failed|ERROR " "$E/out/koreader.txt" \
+if grep -a -E "stack traceback|feature failed|ERROR |attempt to " "$E/out/koreader.txt" \
         | grep -v -E "MESA|dri2|^stack traceback:$" | head -5 | grep .; then
     echo "FAIL Lua errors in KOReader log"; fail=1
 else

@@ -57,6 +57,13 @@ Backups go to `~/kindle-backups/` for `kindle-pw3` (set `KK_BACKUP_DIR` to chang
   between `kk_bedtime.from` and `.to` in `config/kids.lua` (21:00-07:00) and
   blocks all taps. The Parent button asks for the PIN, which unlocks until that
   bedtime ends. Checked every 30 s and logged as `kk-bedtime:`.
+- Stars (kids): `2-kids-stars.lua` gives one star per 15 minutes of reading
+  (sum of `page_stat_data.duration` in the statistics DB plus the open book's
+  unsaved time, checked every 60 s) with a 2 s toast, and 5 stars per finished
+  book with a full-screen big star. `end_document_auto_mark` marks a book
+  finished on its last page. No daily cap, never reset: the total lives in
+  `kk_stars` in `settings.reader.lua`, and a smaller DB total takes no stars
+  away. The ZenOS status bar shows it (item `kk_stars`). Logged as `kk-stars:`.
 - Statistics: `1-statistics-db.lua` fixes a setup whose settings say the stats DB
   exists (`statistics.convert_to_db`) while the file is missing or empty. It
   clears the flag so the plugin creates a fresh DB instead of showing "Cannot
@@ -108,7 +115,7 @@ KOReader wiki, "Alternative Manual Installation Method based on NickelMenu":
 
 Planned:
 
-- Kids: reading stars (1 per 15 min + big star per finished book), finished "Read!" badge, no accidental taps, kids sleep screen.
+- Kids: no accidental taps, kids sleep screen.
 - Adult: PL/EN dictionary, nicer fonts, reading stats screen, highlights export, Sudoku+ tuning (Hard, auto-notes off, continue shortcut).
 - Device: owner sleep screen from `koreader/owner.txt`, battery saver, battery warning at 15%, help card in Polish and English.
 - OPDS server: new-books shelf and Calibre-Web sync.
