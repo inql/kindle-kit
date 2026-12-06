@@ -1,4 +1,4 @@
-# kindle-kit
+# koreader-kit
 
 Tested, scripted KOReader setups for e-readers, one profile per device.
 
