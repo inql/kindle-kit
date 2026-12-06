@@ -43,6 +43,9 @@ local function later(s, fn) UIManager:scheduleIn(s, fn) end
 
 if n > 3 then later(1, function() UIManager:quit() end) return end
 
+-- Bedtime depends on the clock; keep it daytime unless a step says otherwise.
+if package.loaded["kk/bedtime"] then package.loaded["kk/bedtime"].now = function() return 12 * 60 end end
+
 -- Adult: leave the ZenOS home page on top but not redrawn (the white start
 -- screen: a window was on top while it built). 2-start-refresh must fix it.
 if not kids then
@@ -84,6 +87,28 @@ later(8, function()
     else
         shot("kids-again")
         L("kids-home", G_reader_settings:readSetting("home_dir"))
-        later(1, function() UIManager:quit() end)
+        local bedtime = package.loaded["kk/bedtime"]
+        local function locked() return bedtime.lock ~= nil end
+        bedtime.now = function() return 21 * 60 + 30 end
+        bedtime.check()
+        later(1, function()
+            shot("bedtime"); L("bedtime-locked", tostring(locked()))
+            -- Tap where the first book cover is; the lock must eat it.
+            local Geom = require("ui/geometry")
+            UIManager:sendEvent(Event:new("Gesture", { ges = "tap", time = require("ui/time").now(),
+                pos = Geom:new{ x = math.floor(Screen:getWidth() / 4), y = math.floor(Screen:getHeight() / 5), w = 0, h = 0 } }))
+            later(2, function()
+            L("bedtime-tap-opened-book", tostring(require("apps/reader/readerui").instance ~= nil))
+            bedtime.lock:askPin()
+            later(1, function()
+                pin(os.getenv("KK_E2E_PIN"))
+                later(1, function()
+                    bedtime.check()
+                    L("bedtime-after-pin", tostring(locked()))
+                    later(1, function() UIManager:quit() end)
+                end)
+            end)
+            end)
+        end)
     end
 end)

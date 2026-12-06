@@ -52,6 +52,10 @@ Backups go to `~/kindle-backups/` for `kindle-pw3` (set `KK_BACKUP_DIR` to chang
   The kids folder sits inside the adult one, so the adult Library tab shows it.
   ZenOS `additional_home_dirs` does not add folders to the home listing.
   `deploy.sh` moves an old `documents/Kids` into `Books/` once.
+- Bedtime (kids): `2-kids-bedtime.lua` covers the screen with "Good night!"
+  between `kk_bedtime.from` and `.to` in `config/kids.lua` (21:00-07:00) and
+  blocks all taps. The Parent button asks for the PIN, which unlocks until that
+  bedtime ends. Checked every 30 s and logged as `kk-bedtime:`.
 - Statistics: `1-statistics-db.lua` fixes a setup whose settings say the stats DB
   exists (`statistics.convert_to_db`) while the file is missing or empty. It
   clears the flag so the plugin creates a fresh DB instead of showing "Cannot
@@ -80,7 +84,7 @@ lines to `koreader/crash.log`.
 
 Planned:
 
-- Kids: bedtime lock 21:00-07:00 (PIN passes), reading stars (1 per 15 min + big star per finished book), finished "Read!" badge, no accidental taps, kids sleep screen.
+- Kids: reading stars (1 per 15 min + big star per finished book), finished "Read!" badge, no accidental taps, kids sleep screen.
 - Adult: PL/EN dictionary, nicer fonts, reading stats screen, highlights export, Sudoku+ tuning (Hard, auto-notes off, continue shortcut).
 - Device: owner sleep screen from `koreader/owner.txt`, battery saver, battery warning at 15%, help card in Polish and English.
 - Homelab: new-books shelf and Calibre-Web sync, after the Calibre-Web-NextGen migration (separate project).
