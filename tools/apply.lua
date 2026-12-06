@@ -1,17 +1,11 @@
--- Apply config/*.lua to a Kindle root (the USB mount, or a test copy).
--- usage: luajit tools/apply.lua <root> [--check]
+-- Apply a profile's config/*.lua to a device root (the USB mount, or a test copy).
+-- usage: luajit tools/apply.lua <profile dir> <root> [--check]
 --   --check  change nothing; list what would change; exit 1 if anything would.
 local here = (arg and arg[0] or ""):match("^(.*)/tools/[^/]*$") or "."
-package.path = here .. "/device/koreader/?.lua;" .. here .. "/?.lua;" .. package.path
+package.path = here .. "/lib/?.lua;" .. here .. "/?.lua;" .. package.path
 local S = require("kk.settings")
 
 local M = {}
-
-local FILES = {
-    reader = { path = "settings.reader.lua", header = "-- we can read Lua syntax here!" },
-    gestures = { path = "settings/gestures.lua", header = "-- we can read Lua syntax here!" },
-    zenos = { path = "settings/ZenOS/config.lua", header = "-- ./settings/ZenOS/config.lua" },
-}
 
 -- Specs to apply to one file kind, in order (common first).
 local function specs_for(kind, common, mode)
@@ -28,10 +22,10 @@ local function specs_for(kind, common, mode)
     return out
 end
 
--- Pure: given the current tables, return the wanted ones.
-function M.wanted(current, common, mode)
+-- Pure: given the current tables, return the wanted ones for each kind in files.
+function M.wanted(current, common, mode, files)
     local result = {}
-    for kind in pairs(FILES) do
+    for kind in pairs(files) do
         local t = current[kind] or {}
         for _, spec in ipairs(specs_for(kind, common, mode)) do t = S.merge(t, spec) end
         result[kind] = t
@@ -39,18 +33,19 @@ function M.wanted(current, common, mode)
     return result
 end
 
-function M.run(root, modes, check)
-    local common = dofile(here .. "/config/common.lua")
+function M.run(profile, root, check)
+    local p = dofile(profile .. "/profile.lua")
+    local common = dofile(profile .. "/config/common.lua")
     local changed = 0
-    for _, name in ipairs(modes) do
-        local mode = dofile(here .. "/config/" .. name .. ".lua")
+    for _, name in ipairs(p.setups) do
+        local mode = dofile(profile .. "/config/" .. name .. ".lua")
         local dir = root .. "/" .. mode.dir
         local current, headers = {}, {}
-        for kind, f in pairs(FILES) do
+        for kind, f in pairs(p.files) do
             current[kind], headers[kind] = S.load(dir .. "/" .. f.path)
         end
-        local wanted = M.wanted(current, common, mode)
-        for kind, f in pairs(FILES) do
+        local wanted = M.wanted(current, common, mode, p.files)
+        for kind, f in pairs(p.files) do
             local paths = S.diff(current[kind] or {}, wanted[kind])
             if #paths > 0 then
                 changed = changed + 1
@@ -62,12 +57,12 @@ function M.run(root, modes, check)
                 end
             end
         end
-        if mode.marker then
-            local marker = dir .. "/.kids-mode"
+        if mode.marker then   -- an empty file that must exist in the setup's dir
+            local marker = dir .. "/" .. mode.marker
             local fh = io.open(marker, "r")
             if fh then fh:close() else
                 changed = changed + 1
-                print(mode.dir .. "/.kids-mode: missing")
+                print(mode.dir .. "/" .. mode.marker .. ": missing")
                 if not check then assert(io.open(marker, "w")):close() end
             end
         end
@@ -76,12 +71,12 @@ function M.run(root, modes, check)
 end
 
 if arg and arg[0] and arg[0]:match("apply%.lua$") then
-    local root, check = arg[1], arg[2] == "--check"
+    local profile, root, check = arg[1], arg[2], arg[3] == "--check"
     if not root then
-        io.stderr:write("usage: luajit tools/apply.lua <root> [--check]\n")
+        io.stderr:write("usage: luajit tools/apply.lua <profile dir> <root> [--check]\n")
         os.exit(2)
     end
-    local n = M.run(root, { "adult", "kids" }, check)
+    local n = M.run(profile, root, check)
     print(n == 0 and "up to date" or (check and "would change " or "changed ") .. n .. " file(s)")
     os.exit((check and n > 0) and 1 or 0)
 end
