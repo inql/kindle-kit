@@ -51,6 +51,17 @@ mkdir -p "$K/koreader/kk"
 cp "$REPO"/device/koreader/kk/*.lua "$K/koreader/kk/"
 cp "$REPO"/device/documents/*.sh "$K/documents/"
 
+# The kids library lives inside the adult one (Books/Kids), so the adult home
+# shows it. Move it once from the old place, documents/Kids.
+if [ -d "$K/documents/Kids" ] && [ ! -e "$K/documents/Books/Kids" ]; then
+    mkdir -p "$K/documents/Books"
+    mv "$K/documents/Kids" "$K/documents/Books/Kids"
+    echo "moved documents/Kids to documents/Books/Kids"
+elif [ -d "$K/documents/Kids" ]; then
+    echo "WARNING: both documents/Kids and documents/Books/Kids exist. Move the books by hand." >&2
+fi
+mkdir -p "$K/documents/Books/Kids"
+
 # Plugins: reinstall only when the pinned zip changed.
 for p in zenos sudokuplus; do
     zip="$REPO/.cache/$p.koplugin.zip"

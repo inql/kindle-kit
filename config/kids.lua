@@ -17,7 +17,8 @@ return {
     dir = "koreader-kids",
     marker = true,   -- touch <dir>/.kids-mode
     reader = {
-        home_dir = "/mnt/us/documents/Kids",
+        home_dir = "/mnt/us/documents/Books/Kids",   -- inside the adult library, so parents see it
+        lastdir = "/mnt/us/documents/Books/Kids",
         auto_suspend_timeout_seconds = 600,
         default_highlight_action = "nothing",
         night_full_refresh_count = 6,
