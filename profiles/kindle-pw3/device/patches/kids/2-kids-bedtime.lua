@@ -76,7 +76,7 @@ function Lock:init()
     }
 end
 
-function Lock:askPin()
+function Lock.askPin(_)
     local pinpad = package.loaded["kk/pinpad"]
     if not pinpad then return end
     pinpad.ask("Enter PIN to unlock", function() M.unlock() end)
