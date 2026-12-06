@@ -23,6 +23,7 @@ kk_install() {
         cp "$PROFILE"/device/patches/both/*.lua "$K/$d/patches/"
     done
     cp "$PROFILE"/device/patches/kids/*.lua "$K/koreader-kids/patches/"
+    cp "$PROFILE"/device/patches/adult/*.lua "$K/koreader/patches/"
     mkdir -p "$K/koreader/kk"
     cp "$REPO"/lib/kk/*.lua "$K/koreader/kk/"
     cp "$PROFILE"/device/documents/*.sh "$K/documents/"
