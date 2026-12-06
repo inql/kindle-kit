@@ -14,6 +14,10 @@ UIManager:scheduleIn(6, function()
     L("kobo-loaded", tostring(PL:getPluginInstance("kobo") ~= nil))
     L("palm", tostring(G_reader_settings:readSetting("inkaway_palm_reject")))
     L("finger", tostring(G_reader_settings:readSetting("inkaway_finger_mode")))
+    local FileChooser = require("ui/widget/filechooser")
+    for _, d in ipairs({ "My Notebooks", "Exported Annotations", "Exported Notebooks", "fonts", "Aso, Haro" }) do
+        L("show-dir", d, tostring(FileChooser:show_dir(d)))
+    end
     UIManager:forceRePaint()
     Screen:shot(OUT .. "/home.png")
     UIManager:quit()

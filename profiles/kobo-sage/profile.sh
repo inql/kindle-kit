@@ -60,6 +60,9 @@ kk_install() {
         unzip -q -o "$kp" -d "$K/$KK_KO_DIR/patches/"
         stamp kobo-patches "$kp"
     fi
+    # Our own user patches.
+    mkdir -p "$K/$KK_KO_DIR/patches"
+    cp "$PROFILE"/device/patches/*.lua "$K/$KK_KO_DIR/patches/"
 
     # Also in copies like "Kobo eReader.conf.calibre", which a NickelMenu item may
     # copy over the live file. "Kobo eReader.conf_bck" is a backup: left alone.
