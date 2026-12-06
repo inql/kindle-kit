@@ -67,6 +67,12 @@ The choice is saved as `plugins = { ... }` in `config/local.lua`; with no
 Storefront (adult, device-owned, default on) opens from the Tools menu. It can
 install and update other plugins on the device.
 
+Do not install or update ZenOS or Sudoku+ in Storefront: deploy.sh pins them.
+Storefront matches installed plugins to its catalog by name, and the ZenOS
+folder (`zenos.koplugin`) does not match its catalog name (`zen-os`), so it
+shows ZenOS as not installed. Storefront has no way to hold a version. A
+wrong tap is undone by the next deploy, which puts the pinned version back.
+
 ## How the kindle-pw3 modes work
 
 - `documents/Books.sh` and `documents/Kids Books.sh` point `KO_HOME` at the
