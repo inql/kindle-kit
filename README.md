@@ -52,6 +52,10 @@ Backups go to `~/kindle-backups/` for `kindle-pw3` (set `KK_BACKUP_DIR` to chang
   The kids folder sits inside the adult one, so the adult Library tab shows it.
   ZenOS `additional_home_dirs` does not add folders to the home listing.
   `deploy.sh` moves an old `documents/Kids` into `Books/` once.
+- Statistics: `1-statistics-db.lua` fixes a setup whose settings say the stats DB
+  exists (`statistics.convert_to_db`) while the file is missing or empty. It
+  clears the flag so the plugin creates a fresh DB instead of showing "Cannot
+  open database" (logs `kk-statistics:`).
 
 ## After a kindle-pw3 deploy
 
@@ -81,4 +85,3 @@ Planned:
 - Device: owner sleep screen from `koreader/owner.txt`, battery saver, battery warning at 15%, help card in Polish and English.
 - Homelab: new-books shelf and Calibre-Web sync, after the Calibre-Web-NextGen migration (separate project).
 - News (adult): 3-5 RSS feeds via KOReader News downloader or ZenOS QuickRSS; a Controls button downloads into a News folder and turns Wi-Fi off. Feed list is private (config/local.lua).
-- Bug: fresh setups get a 0-byte `settings/statistics.sqlite3`; the statistics plugin then fails ("no such table: page_stat"). Check the kids setup on the device; needed for stars and stats.
