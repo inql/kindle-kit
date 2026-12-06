@@ -67,6 +67,7 @@ check "stars-big-closed true" "tap closes the big star"
 check "adult-sees-kids" "adult home lists the Kids folder"
 check "bedtime-locked true" "bedtime lock covers the kids screen"
 check "bedtime-tap-opened-book false" "bedtime lock blocks taps on books"
+check "bedtime-pin-on-top true" "Parent opens the PIN pad on top of the lock"
 check "bedtime-after-pin false" "PIN unlocks bedtime until it ends"
 if [ -d "$ROOT/documents/Kids" ] || [ ! -f "$ROOT/documents/Books/Kids/Kids Book One - Tester.epub" ]; then
     echo "FAIL deploy moves documents/Kids into Books"; fail=1

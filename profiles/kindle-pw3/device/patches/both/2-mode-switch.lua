@@ -68,12 +68,15 @@ local function ask_pin(title, on_success)
                 else
                     entered = ""
                     refresh()
-                    UIManager:show(InfoMessage:new{ text = "Wrong PIN", timeout = 1.5 })
+                    UIManager:show(InfoMessage:new{ text = "Wrong PIN", timeout = 1.5, modal = true })
                 end
             end
         end }
     end
+    -- modal: UIManager puts a non-modal window under modal ones, so without it
+    -- the pad would open hidden behind the bedtime lock.
     dialog = ButtonDialog:new{
+        modal = true,
         title = title,
         title_align = "center",
         width_factor = 0.7,
