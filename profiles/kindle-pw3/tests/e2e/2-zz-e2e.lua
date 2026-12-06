@@ -117,6 +117,9 @@ later(8, function()
         for _, item in ipairs(fc:genItemTableFromPath(G_reader_settings:readSetting("home_dir")) or {}) do
             if item.path and item.path:match("/Books/Kids/?$") then L("adult-sees-kids") end
         end
+        local news = G_reader_settings:readSetting("home_dir"):gsub("/Books$", "/News")
+        fc:changeToPath(news)
+        L("news-folder-opens", tostring(fc.path == news))
         fm():handleEvent(Event:new("KoModeKids")); L("asked-kids")
     else
         shot("kids-again")

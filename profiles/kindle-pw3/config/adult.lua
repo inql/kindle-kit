@@ -22,8 +22,17 @@ return {
         pinch_gesture = S.DEL,
         spread_gesture = S.DEL,
     },
-    news = { custom_dl_dir = "/mnt/us/documents/Books/News/" },   -- feeds: news_feeds in local.lua
+    news = { custom_dl_dir = "/mnt/us/documents/News/" },   -- feeds: news_feeds in local.lua
     zenos = {
+        -- News: outside Books, so the all-books Library view does not list it.
+        -- A home dir for ZenOS (folder lock), opened by the News tab.
+        additional_home_dirs = { "/mnt/us/documents/News" },
+        navbar = {
+            show_tabs = { news = true },
+            news_action = "folder",
+            news_folder = "/mnt/us/documents/News",
+            tab_order = { "books", "authors", "series", "home", "news", "continue", "favorites" },
+        },
         opds = { default_url = private.opds_url, large_covers = true },
         quick_settings = {
             button_order = { "cb_kids", "wifi", "night", "restart", "sleep", "zen_settings", "opds" },   -- plugins.lua adds cb_sudoku
