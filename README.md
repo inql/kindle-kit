@@ -87,6 +87,8 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
   The kids folder sits inside the adult one, so the adult Library tab shows it.
   ZenOS `additional_home_dirs` does not add folders to the home listing.
   `deploy.sh` moves an old `documents/Kids` into `Books/` once.
+- Sleep screen (both): `owner_message` in `config/local.lua` (for example name
+  and phone) shows near the bottom of the sleep screen. Not set: no change.
 - Bedtime (kids): `2-kids-bedtime.lua` covers the screen with "Good night!"
   between `kk_bedtime.from` and `.to` in `config/kids.lua` (21:00-07:00) and
   blocks all taps. The Parent button asks for the PIN, which unlocks until that

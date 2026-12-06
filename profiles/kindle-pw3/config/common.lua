@@ -2,8 +2,18 @@
 -- writes t as it is instead of merging it into what is on the device.
 local S = require("kk.settings")
 
+-- Private values live in config/local.lua (KK_LOCAL in tests), see local.example.lua.
+local here = debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or "."
+local ok, private = pcall(dofile, os.getenv("KK_LOCAL") or (here .. "/local.lua"))
+if not ok or type(private) ~= "table" then private = {} end
+local owner = private.owner_message   -- sleep screen text, e.g. name and phone
+
 return {
     reader = {
+        -- Owner text on the sleep screen, near the bottom, both setups (only when set).
+        screensaver_show_message = owner and true or nil,
+        screensaver_message = owner,
+        screensaver_message_vertical_position = owner and 10 or nil,
         start_with = "filemanager",
         lock_home_folder = true,
         ignore_hold_corners = true,
