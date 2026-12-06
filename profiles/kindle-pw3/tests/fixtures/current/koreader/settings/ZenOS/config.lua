@@ -543,7 +543,7 @@ return {
     ["night_mode_schedule"] = {
         ["night_off_h"] = 7,
         ["night_off_m"] = 0,
-        ["night_on_h"] = 21,
+        ["night_on_h"] = 23,
         ["night_on_m"] = 0,
     },
     ["opds"] = {
