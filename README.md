@@ -102,6 +102,9 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
   away. The ZenOS status bar shows it (item `kk_stars`). Logged as `kk-stars:`.
 - Reader (adult): `adult/2-reader-back.lua` shows a "‹ Library" button at the
   top left; a tap closes the book and opens the library.
+- Dictionary (adult): FreeDict English-Polish and Polish-English StarDict packs
+  (`vendor.lock`) in `koreader/data/dict`. Hold a word to look it up. Kids mode
+  has no dictionary (word selection is off there).
 - News (adult): KOReader's News downloader (Tools > News downloader > Sync
   news feeds, needs Wi-Fi) saves articles as EPUBs into `documents/News`,
   which the News tab on the home screen opens (outside `Books`, so the Library

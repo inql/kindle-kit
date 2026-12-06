@@ -57,6 +57,11 @@ check() { if grep -q -- "$1" "$E/out/log.txt"; then echo "ok   $2"; else echo "F
 checkf() { if grep -q -- "$2" "$E/out/$1"; then echo "ok   $3"; else echo "FAIL $3"; fail=1; fi; }
 nocheckf() { if grep -q -- "$2" "$E/out/$1"; then echo "FAIL $3"; fail=1; else echo "ok   $3"; fi; }
 checkf deploy.txt "install storefront.koplugin (device)" "deploy --with installs Storefront"
+if [ -f "$ROOT/koreader/data/dict/pol-eng/pol-eng.ifo" ] && [ ! -d "$ROOT/koreader-kids/data/dict/pol-eng" ]; then
+    echo "ok   dictionaries installed in the adult setup only"
+else
+    echo "FAIL dictionaries installed in the adult setup only"; fail=1
+fi
 if [ -f "$PLUG/storefront.koplugin/.kk-owner" ] && [ ! -d "$PLUG/sudokuplus.koplugin" ]; then
     echo "ok   Storefront stamped device-owned, Sudoku+ not installed"
 else
@@ -115,6 +120,7 @@ check "stars-bar ok" "status bar item shows the total"
 check "stars-finished 5 big true" "finished book gives 5 stars and the big star"
 check "stars-finished-again 5" "a book pays only once"
 check "stars-big-closed true" "tap closes the big star"
+check "dict-lookup true" "PL/EN dictionary: apteka -> pharmacy (adult)"
 check "news-folder-opens true" "News tab folder opens from the adult home"
 check "reader-back-shown true" "reader shows the Library button (adult)"
 check "reader-back-closes true" "Library button closes the book and opens the library"
