@@ -2,7 +2,7 @@ local S = require("kk.settings")
 local apply = require("apply")
 
 local PROFILE = "profiles/kindle-pw3"
-require("kk.private").file = PROFILE .. "/tests/fixtures/local.lua"   -- not the developer's own
+require("kk.private").file = PROFILE .. "/tests/fixtures/private.lua"   -- not the developer's own
 local files = dofile(PROFILE .. "/profile.lua").files
 local common = dofile(PROFILE .. "/config/common.lua")
 local plugins = require("plugins")
