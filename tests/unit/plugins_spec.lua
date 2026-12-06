@@ -68,6 +68,7 @@ describe("saving the choice in local.lua", function()
     end)
 
     it("creates the file when there is none", function()
-        assert.same({ "core" }, load(plugins.with_plugins_line(nil, { "core" }))().plugins)
+        local compile = loadstring or load   -- CI busted runs Lua 5.1
+        assert.same({ "core" }, compile(plugins.with_plugins_line(nil, { "core" }))().plugins)
     end)
 end)
