@@ -24,6 +24,7 @@ kk_backup_files() {
 }
 
 # Install a pinned archive only when its hash changed: stamp_ok <name> <file>.
+# (Plugins are stamped by deploy.sh itself.)
 stamp_ok() {
     [ "$(cat "$K/.adds/kk/$1.sha256" 2>/dev/null)" = "$(sha256sum "$2" | cut -d' ' -f1)" ]
 }
@@ -34,11 +35,10 @@ stamp() {
 
 kk_install() {
     # NickelMenu: Kobo installs KoboRoot.tgz on the next restart after eject.
-    nm="$REPO/.cache/KoboRoot-nickelmenu.tgz"
-    if ! stamp_ok nickelmenu "$nm"; then
+    # Left alone when it is already there (it writes .adds/nm/doc), with its config.
+    if [ ! -f "$K/.adds/nm/doc" ]; then
         echo "install NickelMenu (on the next Kobo restart)"
-        cp "$nm" "$K/.kobo/KoboRoot.tgz"
-        stamp nickelmenu "$nm"
+        cp "$REPO/.cache/KoboRoot-nickelmenu.tgz" "$K/.kobo/KoboRoot.tgz"
     fi
     mkdir -p "$K/.adds/nm"
     cp "$PROFILE/device/nm/koreader" "$K/.adds/nm/koreader"
@@ -51,10 +51,15 @@ kk_install() {
         stamp koreader "$ko"
     fi
 
-    if ! grep -q '^ExcludeSyncFolders=' "$K/$KOBO_CONF"; then
-        echo "add ExcludeSyncFolders to $KOBO_CONF"
-        printf '\n[FeatureSettings]\n%s\n' "$EXCLUDE" >> "$K/$KOBO_CONF"
-    fi
+    # Also in copies like "Kobo eReader.conf.calibre", which a NickelMenu item may
+    # copy over the live file. "Kobo eReader.conf_bck" is a backup: left alone.
+    for conf in "$K/$KOBO_CONF" "$K/$KOBO_CONF".*; do
+        [ -f "$conf" ] || continue
+        if ! grep -q '^ExcludeSyncFolders=' "$conf"; then
+            echo "add ExcludeSyncFolders to ${conf#"$K"/}"
+            printf '\n[FeatureSettings]\n%s\n' "$EXCLUDE" >> "$conf"
+        fi
+    done
 }
 
 # Lua files that must still compile after the deploy, one per line.

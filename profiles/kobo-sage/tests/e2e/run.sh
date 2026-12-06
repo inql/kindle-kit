@@ -11,6 +11,12 @@ E=$REPO/.cache/e2e-kobo
 rm -rf "$E"; mkdir -p "$E/root/.kobo/Kobo" "$E/root/.kobo-images" "$E/out" "$E/desk"
 ROOT=$E/root
 printf '[ApplicationPreferences]\nSideloadedMode=true\n' > "$ROOT/.kobo/Kobo/Kobo eReader.conf"
+cp "$ROOT/.kobo/Kobo/Kobo eReader.conf" "$ROOT/.kobo/Kobo/Kobo eReader.conf.komga"
+cp "$ROOT/.kobo/Kobo/Kobo eReader.conf" "$ROOT/.kobo/Kobo/Kobo eReader.conf_bck"
+# NickelMenu already installed, with the owner's own menu (as on the real Sage).
+mkdir -p "$ROOT/.adds/nm"; echo doc > "$ROOT/.adds/nm/doc"
+echo "menu_item :main :Sudoku :nickel_extras :sudoku" > "$ROOT/.adds/nm/config"
+cp "$ROOT/.adds/nm/config" "$E/nm-config"
 echo db > "$ROOT/.kobo/KoboReader.sqlite"
 echo book > "$ROOT/Workbook.pdf"
 echo cover > "$ROOT/.kobo-images/cover.parsed"
@@ -24,11 +30,17 @@ KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh kobo-sage --no-eject >"$E/out/
 sleep 1   # backups are named by the second
 KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh kobo-sage --no-eject >"$E/out/deploy2.txt" 2>&1 || bad "second deploy exits 0"
 
-is 'cmp -s .cache/KoboRoot-nickelmenu.tgz "$ROOT/.kobo/KoboRoot.tgz"' "NickelMenu KoboRoot.tgz waits in .kobo"
+is '[ ! -e "$ROOT/.kobo/KoboRoot.tgz" ]' "installed NickelMenu is left alone"
+is 'cmp -s "$E/nm-config" "$ROOT/.adds/nm/config"' "owner's NickelMenu config kept"
 is 'grep -qx "menu_item:main:KOReader:cmd_spawn:quiet:exec /mnt/onboard/.adds/koreader/koreader.sh" "$ROOT/.adds/nm/koreader"' "NickelMenu entry starts KOReader"
 is '[ -x "$ROOT/.adds/koreader/koreader.sh" ]' "KOReader unzipped into .adds"
 is '[ -f "$ROOT/.adds/koreader/plugins/ink-away.koplugin/main.lua" ]' "Ink Away installed"
 is '[ "$(grep -c "^ExcludeSyncFolders=" "$ROOT/.kobo/Kobo/Kobo eReader.conf")" = 1 ]' "ExcludeSyncFolders added once"
+is '[ "$(grep -c "^ExcludeSyncFolders=" "$ROOT/.kobo/Kobo/Kobo eReader.conf.komga")" = 1 ]' "ExcludeSyncFolders in the .komga copy too"
+is '! grep -q "^ExcludeSyncFolders=" "$ROOT/.kobo/Kobo/Kobo eReader.conf_bck"' "conf_bck backup left alone"
+R2=$E/fresh; mkdir -p "$R2/.kobo/Kobo"; cp "$E/root/.kobo/Kobo/Kobo eReader.conf_bck" "$R2/.kobo/Kobo/Kobo eReader.conf"
+KK_ROOT=$R2 KK_BACKUP_DIR=$E/backup2 ./deploy.sh kobo-sage --no-eject >"$E/out/deploy-fresh.txt" 2>&1 || bad "fresh deploy exits 0"
+is 'cmp -s .cache/KoboRoot-nickelmenu.tgz "$R2/.kobo/KoboRoot.tgz"' "fresh Kobo: NickelMenu KoboRoot.tgz waits in .kobo"
 is 'grep -q "^SideloadedMode=true" "$ROOT/.kobo/Kobo/Kobo eReader.conf"' "Kobo settings kept"
 is 'grep -q "inkaway_palm_reject\"\] = true" "$ROOT/.adds/koreader/settings.reader.lua"' "palm rejection on in settings"
 is '! grep -q "^install" "$E/out/deploy2.txt"' "second deploy installs nothing again"
