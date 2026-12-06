@@ -37,7 +37,7 @@ ln -sfn "$ROOT/koreader-kids" "$LINK"
 printf '#!/bin/sh\nsleep 7\n' > "$E/blanket" && chmod +x "$E/blanket" && "$E/blanket" &
 cd "$ROOT/koreader"
 KO_HOME=$LINK KO_MODE_ROOT=$ROOT KO_MODE_LINK=$LINK KK_E2E_OUT=$E/out KK_E2E_PIN=$PIN \
-    SDL_VIDEODRIVER=offscreen EMULATE_READER_W=1072 EMULATE_READER_H=1448 EMULATE_READER_DPI=300 \
+    SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT=0x0000/0x0000 SDL_VIDEODRIVER=offscreen EMULATE_READER_W=1072 EMULATE_READER_H=1448 EMULATE_READER_DPI=300 \
     timeout 240 ./koreader.sh >"$E/out/koreader.txt" 2>&1 || true
 cd "$REPO"
 
