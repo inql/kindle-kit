@@ -11,6 +11,9 @@ return {
         profiles_autoexec = S.replace({}),
         full_refresh_count = 6,
         quickstart_shown_version = 209912310000,
+        -- Battery warning while reading (built-in device status alarm).
+        device_status_battery_alarm = true,
+        device_status_battery_threshold = 15,
     },
     zenos = {
         features = { night_mode_schedule = true, brightness_schedule = true },
