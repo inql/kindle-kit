@@ -50,6 +50,9 @@ cp "$REPO"/device/patches/kids/*.lua "$K/koreader-kids/patches/"
 mkdir -p "$K/koreader/kk"
 cp "$REPO"/device/koreader/kk/*.lua "$K/koreader/kk/"
 cp "$REPO"/device/documents/*.sh "$K/documents/"
+# The Kindle home app crashes when a launcher stops the framework and leaves
+# a crash summary in the library. They are in the backup above.
+rm -f "$K"/documents/KPPMainApp*_crash_*.txt
 
 # Plugins: reinstall only when the pinned zip changed.
 for p in zenos sudokuplus; do

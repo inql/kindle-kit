@@ -38,6 +38,15 @@ Backups go to `~/kindle-backups/` (set `KK_BACKUP_DIR` to change).
   settings, so nothing is written into the wrong setup.
 - Kids: two-finger swipe up opens the PIN pad. Adult: Kids button in Controls.
 
+## After a deploy
+
+Wait for the Kindle home screen after unplugging before tapping Books. The
+Kindle home app (KPPMainApp) segfaults when a launcher stops the framework on
+this firmware; this is harmless, and `deploy.sh` deletes the
+`KPPMainAppV2_*_crash_*.txt` files it leaves in the library.
+`2-start-refresh.lua` repaints KOReader 3 s after start, in case the Kindle UI
+painted over the first screen.
+
 ## Private files (not in git)
 
 - `config/local.lua`: homelab URLs, copy from `config/local.example.lua`.
