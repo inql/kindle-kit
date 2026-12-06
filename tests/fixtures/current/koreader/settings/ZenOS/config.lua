@@ -547,7 +547,7 @@ return {
         ["night_on_m"] = 0,
     },
     ["opds"] = {
-        ["default_url"] = "https://calibre.inql.qzz.io/opds",
+        ["default_url"] = "https://calibre.example.org/opds",
         ["display_mode"] = "mosaic",
         ["downloaded"] = {},
         ["large_covers"] = true,

@@ -27,7 +27,11 @@ describe("config applied to the device snapshot", function()
         local w = apply.wanted(current, common, mode)
         assert.same({}, S.diff(current.reader, w.reader))
         assert.same({}, S.diff(current.gestures, w.gestures))
-        assert.same({ "additional_home_dirs.1" }, S.diff(current.zenos, w.zenos))
+        local changed = {}
+        for _, path in ipairs(S.diff(current.zenos, w.zenos)) do
+            if path ~= "opds.default_url" then changed[#changed + 1] = path end   -- from config/local.lua
+        end
+        assert.same({ "additional_home_dirs.1" }, changed)
     end)
 
     it("kids: snapshot already matches the config", function()

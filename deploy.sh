@@ -34,7 +34,7 @@ fi
 [ -s "$K/koreader/kids-pin.txt" ] || { echo "Missing koreader/kids-pin.txt. Put the PIN digits in it first." >&2; exit 1; }
 "$REPO/tools/fetch.sh" >/dev/null
 
-BACKUP_DIR=${KK_BACKUP_DIR:-$HOME/Projects/research/kindle/backups}
+BACKUP_DIR=${KK_BACKUP_DIR:-$HOME/kindle-backups}
 mkdir -p "$BACKUP_DIR"
 B="$BACKUP_DIR/$(date +%Y%m%d-%H%M%S).tgz"
 (cd "$K" && find koreader koreader-kids documents -maxdepth 3 \

@@ -182,7 +182,7 @@ return {
     ["keyboard_layouts"] = {},
     ["last_migration_date"] = 20260623,
     ["lastdir"] = "/mnt/us/documents/Books",
-    ["lastfile"] = "/mnt/us/documents/Books/Non-fiction/Protocols - Andrew D. Huberman.epub",
+    ["lastfile"] = "/mnt/us/documents/Books/Fiction/Adult Test Book - Tester.epub",
     ["lock_home_folder"] = true,
     ["menu_search_string"] = "dict",
     ["night_full_refresh_count"] = 6,

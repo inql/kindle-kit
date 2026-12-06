@@ -1,5 +1,10 @@
 local S = require("kk.settings")
 
+-- Private values (homelab URLs) live in config/local.lua, which git ignores.
+-- See config/local.example.lua.
+local ok, private = pcall(dofile, "config/local.lua")
+if not ok then private = {} end
+
 return {
     dir = "koreader",
     reader = {
@@ -18,7 +23,7 @@ return {
     },
     zenos = {
         additional_home_dirs = { "/mnt/us/documents/Kids" },   -- parents see the kids books too
-        opds = { default_url = "https://calibre.inql.qzz.io/opds", large_covers = true },
+        opds = { default_url = private.opds_url, large_covers = true },
         quick_settings = {
             button_order = { "cb_kids", "wifi", "night", "restart", "sleep", "zen_settings", "opds", "cb_sudoku" },
             show_buttons = { rotate = false, opds = true, zen_settings = true },
