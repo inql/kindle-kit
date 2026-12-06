@@ -34,7 +34,9 @@ describe("config applied to the device snapshot", function()
             "device_status_battery_threshold", "exporter.markdown.enabled" }, S.diff(current.reader, w.reader))
         assert.same({}, S.diff(current.gestures, w.gestures))
         assert.same({ "additional_home_dirs.1", "browser_flat_view.enabled", "navbar.news_action", "navbar.news_folder", "navbar.show_tabs.news",
-            "navbar.tab_order.5", "navbar.tab_order.6", "navbar.tab_order.7" }, S.diff(current.zenos, w.zenos))
+            "navbar.tab_order.5", "navbar.tab_order.6", "navbar.tab_order.7", "quick_settings.button_order.6",
+            "quick_settings.button_order.7", "quick_settings.button_order.8", "quick_settings.button_order.9",
+            "quick_settings.show_buttons.stats_progress" }, S.diff(current.zenos, w.zenos))
     end)
 
     it("kids: library moves into Books, bedtime and stars are new, Storefront off", function()

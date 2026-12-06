@@ -105,6 +105,8 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
 - Dictionary (adult): FreeDict English-Polish and Polish-English StarDict packs
   (`vendor.lock`) in `koreader/data/dict`. Hold a word to look it up. Kids mode
   has no dictionary (word selection is off there).
+- Reading stats (adult): a "Progress" button in ZenOS Controls (ZenOS built-in
+  `stats_progress`) shows reading time for today, the last 7 days and the book.
 - Highlights (adult): KOReader's exporter writes Markdown. In a book: menu >
   Export highlights. Files land in `koreader/clipboard/` (copy them over USB).
 - News (adult): KOReader's News downloader (Tools > News downloader > Sync
