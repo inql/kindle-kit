@@ -114,9 +114,14 @@ later(8, function()
     elseif not kids then
         shot("adult-home")
         local fc = fm().file_chooser
+        local seen = {}
         for _, item in ipairs(fc:genItemTableFromPath(G_reader_settings:readSetting("home_dir")) or {}) do
             if item.path and item.path:match("/Books/Kids/?$") then L("adult-sees-kids") end
+            for _, name in ipairs({ "Adult Test Book", "Kids Book One", "News Item" }) do
+                if item.path and item.path:find(name, 1, true) then seen[name] = true end
+            end
         end
+        L("library-all-books", tostring(seen["Adult Test Book"] and seen["Kids Book One"] and not seen["News Item"]))
         local news = G_reader_settings:readSetting("home_dir"):gsub("/Books$", "/News")
         fc:changeToPath(news)
         L("news-folder-opens", tostring(fc.path == news))
