@@ -31,6 +31,8 @@ for d in koreader koreader-kids; do cp tests/e2e/2-zz-e2e.lua "$ROOT/$d/patches/
 
 LINK=$E/ko-active
 ln -sfn "$ROOT/koreader-kids" "$LINK"
+# A fake Kindle UI process that exits a few seconds after start (see 2-start-refresh).
+cp "$(command -v sleep)" "$E/blanket" && "$E/blanket" 7 &
 cd "$ROOT/koreader"
 KO_HOME=$LINK KO_MODE_ROOT=$ROOT KO_MODE_LINK=$LINK KK_E2E_OUT=$E/out KK_E2E_PIN=$PIN \
     SDL_VIDEODRIVER=offscreen EMULATE_READER_W=1072 EMULATE_READER_H=1448 EMULATE_READER_DPI=300 \
@@ -46,6 +48,8 @@ check "exit-cancelled" "Cancel keeps kids mode"
 check "shot wrong-pin" "wrong PIN does not switch"
 check "run 2 mode adult" "right PIN switches to adult"
 check "run 3 mode kids" "adult switches to kids without PIN"
+if grep -aq "Kindle UI exited: blanket - repaint" "$E/out/koreader.txt"; then echo "ok   start patch repaints when the Kindle UI exits"
+else echo "FAIL start patch repaints when the Kindle UI exits"; fail=1; fi
 if grep -aqE "kk-start: [0-9]+s resume true (reused|rebuilt)" "$E/out/koreader.txt"; then echo "ok   start patch redraws a stale home page"
 else echo "FAIL start patch redraws a stale home page"; fail=1; fi
 check "adult-sees-kids" "adult home lists the Kids folder"
