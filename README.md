@@ -59,10 +59,12 @@ Wait for the Kindle home screen after unplugging before tapping Books. The
 Kindle home app (KPPMainApp) segfaults when a launcher stops the framework on
 this firmware; this is harmless, and `deploy.sh` deletes the
 `KPPMainAppV2_*_crash_*` files (.txt, .tgz, .sdr) it leaves in the library.
-`2-start-refresh.lua` fixes a white start screen (only the status bar shows):
-3 s after start it repaints everything, then asks ZenOS to redraw its home page
-once it is the top window (retries for 20 s). ZenOS skips the home redraw while
-another window is on top. It logs `kk-start:` lines to `koreader/crash.log`.
+`2-start-refresh.lua` fixes a white start screen (only the status bar shows).
+On the first start after USB the Kindle UI paints over KOReader while it shuts
+down, so the patch watches its processes for 30 s and repaints 1 s after one
+exits. It also asks ZenOS to redraw its home page once it is the top window
+(ZenOS skips that redraw while another window is on top). It logs `kk-start:`
+lines to `koreader/crash.log`.
 
 ## Private files (not in git)
 
