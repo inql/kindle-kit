@@ -57,6 +57,11 @@ check() { if grep -q -- "$1" "$E/out/log.txt"; then echo "ok   $2"; else echo "F
 checkf() { if grep -q -- "$2" "$E/out/$1"; then echo "ok   $3"; else echo "FAIL $3"; fail=1; fi; }
 nocheckf() { if grep -q -- "$2" "$E/out/$1"; then echo "FAIL $3"; fail=1; else echo "ok   $3"; fi; }
 checkf deploy.txt "install storefront.koplugin (device)" "deploy --with installs Storefront"
+if [ -f "$ROOT/koreader/data/dict/pol-eng/pol-eng.ifo" ] && [ ! -d "$ROOT/koreader-kids/data/dict/pol-eng" ]; then
+    echo "ok   dictionaries installed in the adult setup only"
+else
+    echo "FAIL dictionaries installed in the adult setup only"; fail=1
+fi
 if [ -f "$PLUG/storefront.koplugin/.kk-owner" ] && [ ! -d "$PLUG/sudokuplus.koplugin" ]; then
     echo "ok   Storefront stamped device-owned, Sudoku+ not installed"
 else
@@ -65,11 +70,6 @@ fi
 if grep -q 'plugins = { "zenos", "storefront" }' "$KK_LOCAL"; then echo "ok   choice saved in local.lua"
 else echo "FAIL choice saved in local.lua"; fail=1; fi
 nocheckf deploy2.txt "install " "second deploy installs nothing"
-if [ -f "$ROOT/koreader/data/dict/pol-eng/pol-eng.ifo" ] && [ ! -d "$ROOT/koreader-kids/data/dict/pol-eng" ]; then
-    echo "ok   dictionaries installed in the adult setup only"
-else
-    echo "FAIL dictionaries installed in the adult setup only"; fail=1
-fi
 if grep -q "example.org/feed" "$ROOT/documents/News/feed_config.lua" \
         && grep -q "/documents/News/" "$ROOT/koreader/settings/news_settings.lua" \
         && [ ! -f "$ROOT/koreader-kids/settings/news_settings.lua" ]; then
