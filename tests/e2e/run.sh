@@ -46,7 +46,13 @@ check "exit-cancelled" "Cancel keeps kids mode"
 check "shot wrong-pin" "wrong PIN does not switch"
 check "run 2 mode adult" "right PIN switches to adult"
 check "run 3 mode kids" "adult switches to kids without PIN"
-check "kids-home $ROOT/documents/Kids" "kids settings stay in the kids setup"
+check "adult-sees-kids" "adult home lists the Kids folder"
+if [ -d "$ROOT/documents/Kids" ] || [ ! -f "$ROOT/documents/Books/Kids/Kids Book One - Tester.epub" ]; then
+    echo "FAIL deploy moves documents/Kids into Books"; fail=1
+else
+    echo "ok   deploy moves documents/Kids into Books"
+fi
+check "kids-home $ROOT/documents/Books/Kids" "kids settings stay in the kids setup"
 # KNOWN (backlog: statistics DB): fresh setups get a 0-byte statistics.sqlite3 and the plugin fails to migrate it.
 if grep -a -E "stack traceback|feature failed|ERROR " "$E/out/koreader.txt" \
         | grep -v -E "MESA|dri2|no such table: page_stat|^stack traceback:$" | head -5 | grep .; then

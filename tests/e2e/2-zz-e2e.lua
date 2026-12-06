@@ -62,6 +62,10 @@ later(8, function()
         end)
     elseif not kids then
         shot("adult-home")
+        local fc = fm().file_chooser
+        for _, item in ipairs(fc:genItemTableFromPath(G_reader_settings:readSetting("home_dir")) or {}) do
+            if item.path and item.path:match("/Books/Kids/?$") then L("adult-sees-kids") end
+        end
         fm():handleEvent(Event:new("KoModeKids")); L("asked-kids")
     else
         shot("kids-again")

@@ -22,7 +22,6 @@ return {
         spread_gesture = S.DEL,
     },
     zenos = {
-        additional_home_dirs = { "/mnt/us/documents/Kids" },   -- parents see the kids books too
         opds = { default_url = private.opds_url, large_covers = true },
         quick_settings = {
             button_order = { "cb_kids", "wifi", "night", "restart", "sleep", "zen_settings", "opds", "cb_sudoku" },

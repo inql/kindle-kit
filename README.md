@@ -37,6 +37,10 @@ Backups go to `~/kindle-backups/` (set `KK_BACKUP_DIR` to change).
 - `9-mode-switch-exit.lua` re-points the symlink after KOReader saved its
   settings, so nothing is written into the wrong setup.
 - Kids: two-finger swipe up opens the PIN pad. Adult: Kids button in Controls.
+- Libraries: adult home is `documents/Books`, kids home is `documents/Books/Kids`.
+  The kids folder sits inside the adult one, so the adult Library tab shows it.
+  ZenOS `additional_home_dirs` does not add folders to the home listing.
+  `deploy.sh` moves an old `documents/Kids` into `Books/` once.
 
 ## After a deploy
 

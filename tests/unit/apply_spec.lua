@@ -22,7 +22,7 @@ describe("config applied to the device snapshot", function()
         end)
     end
 
-    it("adult: only the kids library is new", function()
+    it("adult: snapshot already matches the config", function()
         local mode, current = load_mode("adult")
         local w = apply.wanted(current, common, mode)
         assert.same({}, S.diff(current.reader, w.reader))
@@ -31,13 +31,16 @@ describe("config applied to the device snapshot", function()
         for _, path in ipairs(S.diff(current.zenos, w.zenos)) do
             if path ~= "opds.default_url" then changed[#changed + 1] = path end   -- from config/local.lua
         end
-        assert.same({ "additional_home_dirs.1" }, changed)
+        assert.same({}, changed)
     end)
 
-    it("kids: snapshot already matches the config", function()
+    it("kids: only the library moves into Books", function()
         local mode, current = load_mode("kids")
         local w = apply.wanted(current, common, mode)
-        for kind, t in pairs(w) do assert.same({}, S.diff(current[kind], t), kind) end
+        for kind, t in pairs(w) do
+            local want = kind == "reader" and { "home_dir", "lastdir" } or {}
+            assert.same(want, S.diff(current[kind], t), kind)
+        end
     end)
 
     it("kids: the only way out is the PIN gesture", function()
