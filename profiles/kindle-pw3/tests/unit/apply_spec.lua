@@ -4,8 +4,10 @@ local apply = require("apply")
 local PROFILE = "profiles/kindle-pw3"
 local files = dofile(PROFILE .. "/profile.lua").files
 local common = dofile(PROFILE .. "/config/common.lua")
-local function load_mode(name)
-    local mode = dofile(PROFILE .. "/config/" .. name .. ".lua")
+local plugins = require("plugins")
+local catalog = dofile(PROFILE .. "/plugins.lua")
+local function load_mode(name, picked)
+    local mode = apply.load_mode(PROFILE, name, catalog, picked or plugins.resolve(catalog, nil))
     local dir = PROFILE .. "/tests/fixtures/current/" .. mode.dir
     local current = {
         reader = S.load(dir .. "/settings.reader.lua"),
@@ -36,12 +38,12 @@ describe("config applied to the device snapshot", function()
         assert.same({}, changed)
     end)
 
-    it("kids: library moves into Books, bedtime and stars are new", function()
+    it("kids: library moves into Books, bedtime and stars are new, Storefront off", function()
         local mode, current = load_mode("kids")
         local w = apply.wanted(current, common, mode, files)
         for kind, t in pairs(w) do
             local want = ({
-                reader = { "end_document_auto_mark", "home_dir", "kk_bedtime", "lastdir" },
+                reader = { "end_document_auto_mark", "home_dir", "kk_bedtime", "lastdir", "plugins_disabled.storefront" },
                 zenos = { "status_bar.center_order.1" },
             })[kind] or {}
             assert.same(want, S.diff(current[kind], t), kind)
@@ -65,5 +67,38 @@ describe("config applied to the device snapshot", function()
         local w = apply.wanted(current, common, mode, files)
         assert.is_nil(w.gestures.gesture_fm.two_finger_tap_top_left_corner)
         assert.is_nil(w.gestures.gesture_fm.tap_top_left_corner)
+    end)
+end)
+
+describe("kindle-pw3 plugin catalog", function()
+    local function has_sudoku_button(mode)
+        return table.concat(mode.zenos.quick_settings.button_order, ","):find("cb_sudoku") ~= nil
+    end
+
+    it("is valid against vendor.lock", function()
+        local zips = apply.lock_zips(PROFILE .. "/vendor.lock")
+        assert.same({}, plugins.validate(catalog, zips, dofile(PROFILE .. "/profile.lua").setups))
+    end)
+
+    it("defaults: ZenOS, Sudoku+ and Storefront in adult; only ZenOS in kids", function()
+        local adult = load_mode("adult")
+        assert.same({ autowarmth = true }, adult.reader.plugins_disabled)
+        assert.same({ autowarmth = true, sudokuplus = true, storefront = true }, load_mode("kids").reader.plugins_disabled)
+        assert.is_true(has_sudoku_button(adult))
+    end)
+
+    it("without Sudoku+: disabled in both setups, no Controls button", function()
+        local picked = plugins.resolve(catalog, nil, nil, { "sudokuplus" })
+        local adult = load_mode("adult", picked)
+        assert.is_true(adult.reader.plugins_disabled.sudokuplus)
+        assert.is_false(has_sudoku_button(adult))
+        for _, b in ipairs(adult.zenos.quick_settings.custom_buttons) do assert.not_equal("cb_sudoku", b.id) end
+        assert.is_true(load_mode("kids", picked).reader.plugins_disabled.sudokuplus)
+    end)
+
+    it("Storefront picked is still off in kids", function()
+        local picked = plugins.resolve(catalog, { "storefront" })
+        assert.is_true(load_mode("kids", picked).reader.plugins_disabled.storefront)
+        assert.is_nil(load_mode("adult", picked).reader.plugins_disabled.storefront)
     end)
 end)

@@ -4,7 +4,7 @@
 KK_LABEL=Kindle                 # USB disk label
 KK_KO_DIR=koreader              # KOReader folder on the device; plugins go in its plugins/
 KK_BACKUP_SUBDIR=kindle-backups # ~/kindle-backups unless KK_BACKUP_DIR is set
-KK_PLUGINS="zenos sudokuplus"   # <name>.koplugin.zip from vendor.lock
+# Plugins: plugins.lua (catalog and picker, see tools/plugins.lua).
 
 kk_preflight() {
     [ -s "$K/koreader/kids-pin.txt" ] || { echo "Missing koreader/kids-pin.txt. Put the PIN digits in it first." >&2; exit 1; }

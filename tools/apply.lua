@@ -2,8 +2,9 @@
 -- usage: luajit tools/apply.lua <profile dir> <root> [--check]
 --   --check  change nothing; list what would change; exit 1 if anything would.
 local here = (arg and arg[0] or ""):match("^(.*)/tools/[^/]*$") or "."
-package.path = here .. "/lib/?.lua;" .. here .. "/?.lua;" .. package.path
+package.path = here .. "/lib/?.lua;" .. here .. "/tools/?.lua;" .. here .. "/?.lua;" .. package.path
 local S = require("kk.settings")
+local plugins = require("plugins")
 
 local M = {}
 
@@ -33,12 +34,41 @@ function M.wanted(current, common, mode, files)
     return result
 end
 
+-- config/<name>.lua with the picked plugins applied (profiles with plugins.lua):
+-- their config changes, and every other catalog plugin in plugins_disabled.
+function M.load_mode(profile, name, catalog, picked)
+    local mode = dofile(profile .. "/config/" .. name .. ".lua")
+    if not catalog then return mode end
+    plugins.configure(catalog, picked, name, mode)
+    mode.reader = mode.reader or {}
+    local off = S.copy(mode.reader.plugins_disabled or {})
+    for id in pairs(plugins.disabled(catalog, picked, name)) do off[id] = true end
+    mode.reader.plugins_disabled = S.replace(off)
+    return mode
+end
+
+-- Zip names in a vendor.lock, as a set.
+function M.lock_zips(path)
+    local out = {}
+    for line in io.lines(path) do
+        local name = line:match("^([^#%s]+)")
+        if name then out[name] = true end
+    end
+    return out
+end
+
 function M.run(profile, root, check)
     local p = dofile(profile .. "/profile.lua")
     local common = dofile(profile .. "/config/common.lua")
+    local catalog, picked = plugins.load_catalog(profile), nil
+    if catalog then
+        local errs = plugins.validate(catalog, M.lock_zips(profile .. "/vendor.lock"), p.setups)
+        if #errs > 0 then error("plugins.lua: " .. table.concat(errs, "; "), 0) end
+        picked = plugins.current(profile, catalog)
+    end
     local changed = 0
     for _, name in ipairs(p.setups) do
-        local mode = dofile(profile .. "/config/" .. name .. ".lua")
+        local mode = M.load_mode(profile, name, catalog, picked)
         local dir = root .. "/" .. mode.dir
         local current, headers = {}, {}
         for kind, f in pairs(p.files) do
