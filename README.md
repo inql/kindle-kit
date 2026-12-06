@@ -113,3 +113,9 @@ Planned:
 - Device: owner sleep screen from `koreader/owner.txt`, battery saver, battery warning at 15%, help card in Polish and English.
 - Homelab: new-books shelf and Calibre-Web sync, after the Calibre-Web-NextGen migration (separate project).
 - News (adult): 3-5 RSS feeds via KOReader News downloader or ZenOS QuickRSS; a Controls button downloads into a News folder and turns Wi-Fi off. Feed list is private (config/local.lua).
+
+kobo-sage (later, not a priority):
+
+- Kids mode as on the Kindle: Kids button in ZenOS quick settings, locked kids setup, PIN pad. Launchers become NickelMenu items instead of KUAL scripts. Open questions: who uses it, where the kids' books come from (Kobo books arrive by Komga/Calibre-Web sync into `.kobo/kepub` with no folders: a real `Kids/` folder, or a shelf), and which PIN (device only).
+- Check whether kobo.koplugin's books appear in ZenOS Authors/Series/Home, not only in the Kobo Library folder. If not, register them through ZenOS `common/book_sources.lua`.
+- Brightness schedule: the Kindle values (10/3) are on a 0-24 scale; pick Kobo values (0-100).
