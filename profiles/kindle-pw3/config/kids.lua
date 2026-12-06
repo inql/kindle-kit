@@ -15,7 +15,7 @@ local kids_gestures = S.replace({
 
 return {
     dir = "koreader-kids",
-    marker = true,   -- touch <dir>/.kids-mode
+    marker = ".kids-mode",   -- touch <dir>/.kids-mode
     reader = {
         home_dir = "/mnt/us/documents/Books/Kids",   -- inside the adult library, so parents see it
         lastdir = "/mnt/us/documents/Books/Kids",

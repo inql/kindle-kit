@@ -1,33 +1,44 @@
 # kindle-kit
 
-A friendly, safe KOReader setup for a jailbroken Kindle Paperwhite 3: an adult
-mode and a locked kids mode, both on ZenOS, switched in the app with a PIN.
+Tested, scripted KOReader setups for e-readers, one profile per device.
+
+| Profile | Device |
+|---|---|
+| `kindle-pw3` | Friend's jailbroken Kindle Paperwhite 3: an adult mode and a locked kids mode, both on ZenOS, switched in the app with a PIN |
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `device/` | Files copied to the Kindle as they are: launchers, user patches, `koreader/kk/` Lua library |
-| `config/` | Wanted settings per setup (`common`, `adult`, `kids`), merged into the device files |
-| `tools/apply.lua` | Merge `config/` into a Kindle root; `--check` lists changes only |
-| `tools/fetch.sh` | Download pinned ZenOS, Sudoku+ and desktop KOReader from `vendor.lock` |
-| `deploy.sh` | Back up, install, apply, check, eject |
-| `tests/unit` | busted specs (pure Lua) |
-| `tests/e2e` | Headless desktop KOReader + ZenOS: kids, PIN, adult, kids again |
-| `tests/fixtures/current` | Device settings snapshot, private values replaced with examples |
+| `deploy.sh <profile>` | Back up, install, apply, check, eject |
+| `tools/apply.lua` | Merge a profile's `config/` into a device root; `--check` lists changes only |
+| `tools/fetch.sh` | Download pinned files from a `vendor.lock` into `.cache/` |
+| `lib/kk/` | Shared Lua library (settings load, merge, diff, save) |
+| `vendor.lock` | Shared test tools: desktop KOReader for the e2e runs |
+| `tests/unit` | busted specs for the shared code |
+| `profiles/<name>/profile.sh` | Device label, KOReader folder, plugins, backup list, install and check steps |
+| `profiles/<name>/profile.lua` | Setups and settings files that `apply.lua` merges |
+| `profiles/<name>/config/` | Wanted settings per setup, merged into the device files |
+| `profiles/<name>/device/` | Files copied to the device as they are |
+| `profiles/<name>/vendor.lock` | Pinned plugins for that device |
+| `profiles/<name>/tests/` | Profile unit specs, e2e run, device settings snapshot |
+
+For `kindle-pw3`: `config/` has `common`, `adult`, `kids`; `device/` has the
+launchers and user patches; `tests/e2e` runs headless desktop KOReader + ZenOS:
+kids, PIN, adult, kids again.
 
 ## Use
 
 ```sh
-./deploy.sh --check     # what would change on the plugged-in Kindle
-./deploy.sh             # back up, install, check, eject (close KOReader first)
-busted                  # unit tests
-./tests/e2e/run.sh      # desktop end-to-end run, screenshots in .cache/e2e/out
+./deploy.sh kindle-pw3 --check    # what would change on the plugged-in Kindle
+./deploy.sh kindle-pw3            # back up, install, check, eject (close KOReader first)
+busted                            # unit tests, all profiles
+./profiles/kindle-pw3/tests/e2e/run.sh   # desktop end-to-end run, screenshots in .cache/e2e/out
 ```
 
-Backups go to `~/kindle-backups/` (set `KK_BACKUP_DIR` to change).
+Backups go to `~/kindle-backups/` for `kindle-pw3` (set `KK_BACKUP_DIR` to change).
 
-## How the modes work
+## How the kindle-pw3 modes work
 
 - `documents/Books.sh` and `documents/Kids Books.sh` point `KO_HOME` at the
   symlink `/var/tmp/ko-active` (adult `koreader/`, kids `koreader-kids/`).
@@ -42,7 +53,7 @@ Backups go to `~/kindle-backups/` (set `KK_BACKUP_DIR` to change).
   ZenOS `additional_home_dirs` does not add folders to the home listing.
   `deploy.sh` moves an old `documents/Kids` into `Books/` once.
 
-## After a deploy
+## After a kindle-pw3 deploy
 
 Wait for the Kindle home screen after unplugging before tapping Books. The
 Kindle home app (KPPMainApp) segfaults when a launcher stops the framework on
@@ -53,7 +64,7 @@ painted over the first screen.
 
 ## Private files (not in git)
 
-- `config/local.lua`: homelab URLs, copy from `config/local.example.lua`.
+- `profiles/kindle-pw3/config/local.lua`: homelab URLs, copy from `local.example.lua` next to it.
 - `koreader/kids-pin.txt`: the PIN digits.
 - `koreader/owner.txt`: owner name and phone for the sleep screen (planned).
 
