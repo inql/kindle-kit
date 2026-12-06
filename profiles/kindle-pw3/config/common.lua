@@ -2,11 +2,9 @@
 -- writes t as it is instead of merging it into what is on the device.
 local S = require("kk.settings")
 
--- Private values live in config/local.lua (KK_LOCAL in tests), see local.example.lua.
+-- Private values live in config/local.lua, which git ignores.
 local here = debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or "."
-local ok, private = pcall(dofile, os.getenv("KK_LOCAL") or (here .. "/local.lua"))
-if not ok or type(private) ~= "table" then private = {} end
-local owner = private.owner_message   -- sleep screen text, e.g. name and phone
+local owner = require("kk.private").load(here).owner_message   -- sleep screen text, e.g. name and phone
 
 return {
     reader = {

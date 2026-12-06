@@ -2,6 +2,7 @@ local S = require("kk.settings")
 local apply = require("apply")
 
 local PROFILE = "profiles/kindle-pw3"
+require("kk.private").file = PROFILE .. "/tests/fixtures/local.lua"   -- not the developer's own
 local files = dofile(PROFILE .. "/profile.lua").files
 local common = dofile(PROFILE .. "/config/common.lua")
 local plugins = require("plugins")
@@ -32,12 +33,8 @@ describe("config applied to the device snapshot", function()
         assert.same({ "auto_disable_wifi", "auto_suspend_timeout_seconds", "device_status_battery_alarm",
             "device_status_battery_threshold", "exporter.markdown.enabled" }, S.diff(current.reader, w.reader))
         assert.same({}, S.diff(current.gestures, w.gestures))
-        local changed = {}
-        for _, path in ipairs(S.diff(current.zenos, w.zenos)) do
-            if path ~= "opds.default_url" then changed[#changed + 1] = path end   -- from config/local.lua
-        end
         assert.same({ "additional_home_dirs.1", "browser_flat_view.enabled", "navbar.news_action", "navbar.news_folder", "navbar.show_tabs.news",
-            "navbar.tab_order.5", "navbar.tab_order.6", "navbar.tab_order.7" }, changed)
+            "navbar.tab_order.5", "navbar.tab_order.6", "navbar.tab_order.7" }, S.diff(current.zenos, w.zenos))
     end)
 
     it("kids: library moves into Books, bedtime and stars are new, Storefront off", function()

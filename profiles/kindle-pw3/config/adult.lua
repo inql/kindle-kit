@@ -1,10 +1,8 @@
 local S = require("kk.settings")
 
 -- Private values (the OPDS URL) live in config/local.lua, which git ignores.
--- See config/local.example.lua.
 local here = debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or "."
-local ok, private = pcall(dofile, here .. "/local.lua")
-if not ok then private = {} end
+local private = require("kk.private").load(here)
 
 return {
     dir = "koreader",
