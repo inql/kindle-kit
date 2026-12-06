@@ -105,6 +105,8 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
 - Dictionary (adult): FreeDict English-Polish and Polish-English StarDict packs
   (`vendor.lock`) in `koreader/data/dict`. Hold a word to look it up. Kids mode
   has no dictionary (word selection is off there).
+- Highlights (adult): KOReader's exporter writes Markdown. In a book: menu >
+  Export highlights. Files land in `koreader/clipboard/` (copy them over USB).
 - News (adult): KOReader's News downloader (Tools > News downloader > Sync
   news feeds, needs Wi-Fi) saves articles as EPUBs into `documents/News`,
   which the News tab on the home screen opens (outside `Books`, so the Library

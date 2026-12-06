@@ -30,7 +30,7 @@ describe("config applied to the device snapshot", function()
         local mode, current = load_mode("adult")
         local w = apply.wanted(current, common, mode, files)
         assert.same({ "auto_disable_wifi", "auto_suspend_timeout_seconds", "device_status_battery_alarm",
-            "device_status_battery_threshold" }, S.diff(current.reader, w.reader))
+            "device_status_battery_threshold", "exporter.markdown.enabled" }, S.diff(current.reader, w.reader))
         assert.same({}, S.diff(current.gestures, w.gestures))
         local changed = {}
         for _, path in ipairs(S.diff(current.zenos, w.zenos)) do
