@@ -106,6 +106,9 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
   does not list them). The feed list is `news_feeds` in
   `config/local.lua`; `deploy.sh` writes it to `documents/News/feed_config.lua`
   (edit `local.lua`, not that file). Off in kids mode.
+- Battery (both setups, `config/common.lua`): warning at 15% while reading
+  (KOReader's device status alarm), sleep after 10 idle minutes, Wi-Fi off
+  when idle (`auto_disable_wifi`).
 - Statistics: `1-statistics-db.lua` fixes a setup whose settings say the stats DB
   exists (`statistics.convert_to_db`) while the file is missing or empty. It
   clears the flag so the plugin creates a fresh DB instead of showing "Cannot
@@ -159,7 +162,7 @@ Planned:
 
 - Kids: no accidental taps, kids sleep screen.
 - Adult: PL/EN dictionary, nicer fonts, reading stats screen, highlights export, Sudoku+ tuning (Hard, auto-notes off, continue shortcut).
-- Device: owner sleep screen from `koreader/owner.txt`, battery saver, battery warning at 15%, help card in Polish and English.
+- Device: owner sleep screen from `koreader/owner.txt`, help card in Polish and English.
 - OPDS server: new-books shelf and Calibre-Web sync.
 
 kobo-sage (later, not a priority):

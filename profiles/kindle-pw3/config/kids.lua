@@ -20,7 +20,6 @@ return {
         home_dir = "/mnt/us/documents/Books/Kids",   -- inside the adult library, so parents see it
         lastdir = "/mnt/us/documents/Books/Kids",
         kk_bedtime = { from = "21:00", to = "07:00" },   -- 2-kids-bedtime.lua; the PIN unlocks
-        auto_suspend_timeout_seconds = 600,
         default_highlight_action = "nothing",
         end_document_auto_mark = true,   -- the last page marks the book finished: big star (2-kids-stars.lua)
         night_full_refresh_count = 6,
