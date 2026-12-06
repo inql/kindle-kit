@@ -144,3 +144,6 @@ DeviceListener.onExit = function(self, callback)
     end
     return orig_onExit(self, callback)
 end
+
+-- Other patches (2-kids-bedtime.lua) reuse the PIN pad.
+package.loaded["kk/pinpad"] = { ask = ask_pin }

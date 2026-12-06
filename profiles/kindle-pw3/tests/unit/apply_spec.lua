@@ -36,11 +36,11 @@ describe("config applied to the device snapshot", function()
         assert.same({}, changed)
     end)
 
-    it("kids: only the library moves into Books", function()
+    it("kids: library moves into Books, bedtime is new", function()
         local mode, current = load_mode("kids")
         local w = apply.wanted(current, common, mode, files)
         for kind, t in pairs(w) do
-            local want = kind == "reader" and { "home_dir", "lastdir" } or {}
+            local want = kind == "reader" and { "home_dir", "kk_bedtime", "lastdir" } or {}
             assert.same(want, S.diff(current[kind], t), kind)
         end
     end)
