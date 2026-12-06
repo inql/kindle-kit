@@ -1,0 +1,20 @@
+-- Settings both setups share. Helpers: S.DEL removes a key, S.replace(t)
+-- writes t as it is instead of merging it into what is on the device.
+local S = require("kk.settings")
+
+return {
+    reader = {
+        start_with = "filemanager",
+        lock_home_folder = true,
+        ignore_hold_corners = true,
+        extra_plugin_paths = S.replace({}),   -- a symlinked KO_HOME made ZenOS load twice
+        profiles_autoexec = S.replace({}),
+        full_refresh_count = 6,
+        quickstart_shown_version = 209912310000,
+    },
+    zenos = {
+        features = { night_mode_schedule = true, brightness_schedule = true },
+        night_mode_schedule = { night_on_h = 21 },
+        brightness_schedule = { night_h = 21, day_value = 10, night_value = 3, use_mode_values = true },
+    },
+}

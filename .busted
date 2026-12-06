@@ -1,0 +1,6 @@
+return {
+    default = {
+        ROOT = { "tests/unit" },
+        lpath = "device/koreader/?.lua;tools/?.lua;./?.lua",
+    },
+}

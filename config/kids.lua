@@ -1,0 +1,48 @@
+local S = require("kk.settings")
+
+local only_books = {}
+for _, tab in ipairs({ "archive", "folder", "kindle", "manga", "news", "continue", "history", "favorites",
+        "collections", "authors", "series", "languages", "home", "stats", "exit", "page_left", "page_right",
+        "menu", "calibre_search", "search", "tags", "to_be_read" }) do
+    only_books[tab] = false
+end
+only_books.books = true
+
+local kids_gestures = S.replace({
+    short_diagonal_swipe = { full_refresh = true },
+    two_finger_swipe_north = { ko_mode_adult = true },   -- opens the PIN pad
+})
+
+return {
+    dir = "koreader-kids",
+    marker = true,   -- touch <dir>/.kids-mode
+    reader = {
+        home_dir = "/mnt/us/documents/Kids",
+        auto_suspend_timeout_seconds = 600,
+        default_highlight_action = "nothing",
+        night_full_refresh_count = 6,
+        plugins_disabled = S.replace({ autowarmth = true, sudokuplus = true }),
+        screensaver_type = "cover",
+        show_hidden = false,
+        show_unsupported = false,
+        tap_to_follow_links = false,
+    },
+    gestures_whole = { gesture_fm = kids_gestures, gesture_reader = kids_gestures },
+    zenos = {
+        features = {
+            lockdown_mode = true, navbar = false, history = false, favorites = false,
+            collections = false, app_launcher = false, search = false,
+        },
+        lockdown = {
+            disable_context_menu = true, disable_bottom_menu_swipe = true, disable_word_selection = true,
+            disable_hold_search = true, require_hold_in_qs = true, disable_settings_panel = true,
+            magnify_ui = true,
+        },
+        navbar = { default_tab = "books", show_tabs = only_books, tab_order = { "books" } },
+        quick_settings = {
+            button_order = { "night", "sleep" },
+            show_buttons = { wifi = false, restart = false, rotate = false },
+        },
+        status_bar = { left_order = { "time" }, center_order = S.replace({}), right_order = { "battery" } },
+    },
+}

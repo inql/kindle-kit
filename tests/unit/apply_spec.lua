@@ -1,0 +1,57 @@
+local S = require("kk.settings")
+local apply = require("apply")
+
+local common = dofile("config/common.lua")
+local function load_mode(name)
+    local mode = dofile("config/" .. name .. ".lua")
+    local dir = "tests/fixtures/current/" .. mode.dir
+    local current = {
+        reader = S.load(dir .. "/settings.reader.lua"),
+        gestures = S.load(dir .. "/settings/gestures.lua"),
+        zenos = S.load(dir .. "/settings/ZenOS/config.lua"),
+    }
+    return mode, current
+end
+
+describe("config applied to the device snapshot", function()
+    for _, name in ipairs({ "adult", "kids" }) do
+        it(name .. ": applying twice changes nothing more", function()
+            local mode, current = load_mode(name)
+            local once = apply.wanted(current, common, mode)
+            assert.same(once, apply.wanted(once, common, mode))
+        end)
+    end
+
+    it("adult: only the kids library is new", function()
+        local mode, current = load_mode("adult")
+        local w = apply.wanted(current, common, mode)
+        assert.same({}, S.diff(current.reader, w.reader))
+        assert.same({}, S.diff(current.gestures, w.gestures))
+        assert.same({ "additional_home_dirs.1" }, S.diff(current.zenos, w.zenos))
+    end)
+
+    it("kids: snapshot already matches the config", function()
+        local mode, current = load_mode("kids")
+        local w = apply.wanted(current, common, mode)
+        for kind, t in pairs(w) do assert.same({}, S.diff(current[kind], t), kind) end
+    end)
+
+    it("kids: the only way out is the PIN gesture", function()
+        local mode, current = load_mode("kids")
+        local w = apply.wanted(current, common, mode)
+        for _, sec in ipairs({ "gesture_fm", "gesture_reader" }) do
+            local actions = {}
+            for _, a in pairs(w.gestures[sec]) do for k in pairs(a) do actions[k] = true end end
+            assert.same({ full_refresh = true, ko_mode_adult = true }, actions)
+        end
+        assert.is_true(w.zenos.features.lockdown_mode)
+        assert.is_true(w.reader.plugins_disabled.sudokuplus)
+    end)
+
+    it("adult: no corner gesture on top of the book grid", function()
+        local mode, current = load_mode("adult")
+        local w = apply.wanted(current, common, mode)
+        assert.is_nil(w.gestures.gesture_fm.two_finger_tap_top_left_corner)
+        assert.is_nil(w.gestures.gesture_fm.tap_top_left_corner)
+    end)
+end)
