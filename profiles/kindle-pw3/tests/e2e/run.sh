@@ -33,7 +33,8 @@ for d in koreader koreader-kids; do cp $T/e2e/2-zz-e2e.lua "$ROOT/$d/patches/"; 
 LINK=$E/ko-active
 ln -sfn "$ROOT/koreader-kids" "$LINK"
 # A fake Kindle UI process that exits a few seconds after start (see 2-start-refresh).
-cp "$(command -v sleep)" "$E/blanket" && "$E/blanket" 7 &
+# A script's process name is its file name (a copied coreutils sleep may refuse it).
+printf '#!/bin/sh\nsleep 7\n' > "$E/blanket" && chmod +x "$E/blanket" && "$E/blanket" &
 cd "$ROOT/koreader"
 KO_HOME=$LINK KO_MODE_ROOT=$ROOT KO_MODE_LINK=$LINK KK_E2E_OUT=$E/out KK_E2E_PIN=$PIN \
     SDL_VIDEODRIVER=offscreen EMULATE_READER_W=1072 EMULATE_READER_H=1448 EMULATE_READER_DPI=300 \
