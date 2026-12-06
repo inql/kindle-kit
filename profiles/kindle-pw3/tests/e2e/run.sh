@@ -65,6 +65,12 @@ fi
 if grep -q 'plugins = { "zenos", "storefront" }' "$KK_LOCAL"; then echo "ok   choice saved in local.lua"
 else echo "FAIL choice saved in local.lua"; fail=1; fi
 nocheckf deploy2.txt "install " "second deploy installs nothing"
+if grep -q '"device_status_battery_threshold"\] = 15' "$ROOT/koreader/settings.reader.lua" \
+        && grep -q '"auto_disable_wifi"\] = true' "$ROOT/koreader-kids/settings.reader.lua"; then
+    echo "ok   battery warning and saver settings in both setups"
+else
+    echo "FAIL battery warning and saver settings in both setups"; fail=1
+fi
 if grep -q "example.org/feed" "$ROOT/documents/News/feed_config.lua" \
         && grep -q "/documents/News/" "$ROOT/koreader/settings/news_settings.lua" \
         && [ ! -f "$ROOT/koreader-kids/settings/news_settings.lua" ]; then

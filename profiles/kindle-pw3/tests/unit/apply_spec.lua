@@ -26,10 +26,11 @@ describe("config applied to the device snapshot", function()
         end)
     end
 
-    it("adult: snapshot matches the config except the new News tab", function()
+    it("adult: snapshot matches the config except News tab and battery settings", function()
         local mode, current = load_mode("adult")
         local w = apply.wanted(current, common, mode, files)
-        assert.same({}, S.diff(current.reader, w.reader))
+        assert.same({ "auto_disable_wifi", "auto_suspend_timeout_seconds", "device_status_battery_alarm",
+            "device_status_battery_threshold" }, S.diff(current.reader, w.reader))
         assert.same({}, S.diff(current.gestures, w.gestures))
         local changed = {}
         for _, path in ipairs(S.diff(current.zenos, w.zenos)) do
@@ -44,7 +45,8 @@ describe("config applied to the device snapshot", function()
         local w = apply.wanted(current, common, mode, files)
         for kind, t in pairs(w) do
             local want = ({
-                reader = { "end_document_auto_mark", "home_dir", "kk_bedtime", "lastdir", "plugins_disabled.newsdownloader", "plugins_disabled.storefront" },
+                reader = { "auto_disable_wifi", "device_status_battery_alarm", "device_status_battery_threshold",
+                    "end_document_auto_mark", "home_dir", "kk_bedtime", "lastdir", "plugins_disabled.newsdownloader", "plugins_disabled.storefront" },
                 zenos = { "status_bar.center_order.1" },
             })[kind] or {}
             assert.same(want, S.diff(current[kind] or {}, t), kind)
