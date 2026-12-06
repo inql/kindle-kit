@@ -61,9 +61,9 @@ else
     echo "ok   deploy moves documents/Kids into Books"
 fi
 check "kids-home $ROOT/documents/Books/Kids" "kids settings stay in the kids setup"
-# KNOWN (backlog: statistics DB): fresh setups get a 0-byte statistics.sqlite3 and the plugin fails to migrate it.
+
 if grep -a -E "stack traceback|feature failed|ERROR " "$E/out/koreader.txt" \
-        | grep -v -E "MESA|dri2|no such table: page_stat|^stack traceback:$" | head -5 | grep .; then
+        | grep -v -E "MESA|dri2|^stack traceback:$" | head -5 | grep .; then
     echo "FAIL Lua errors in KOReader log"; fail=1
 else
     echo "ok   no Lua errors"

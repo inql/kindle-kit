@@ -43,14 +43,17 @@ local function later(s, fn) UIManager:scheduleIn(s, fn) end
 
 if n > 3 then later(1, function() UIManager:quit() end) return end
 
--- Adult: drop the top dialog without UIManager.close, so the ZenOS home page is
--- on top but never redrawn (the white start screen). 2-start-refresh must fix it.
+-- Adult: leave the ZenOS home page on top but not redrawn (the white start
+-- screen: a window was on top while it built). 2-start-refresh must fix it.
 if not kids then
     later(2.5, function()
         local stack = UIManager._window_stack
         while #stack > 0 and stack[#stack].widget.name ~= "home" do
             L("dropped", tostring(table.remove(stack).widget.text or "?"):sub(1, 20))
         end
+        local home = require("common/shared_state").get(fm().zenos, "home")
+        local menu = home and home.getActiveWidgets()[1]
+        if menu then menu._zen_home_needs_repaint = true; L("home-stale") end
     end)
 end
 
