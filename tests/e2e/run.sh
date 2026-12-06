@@ -24,7 +24,7 @@ sh tests/e2e/make_epub.sh "$ROOT/documents/Kids/Kids Book Two - Tester.epub" "Ki
 echo "$PIN" > "$ROOT/koreader/kids-pin.txt"
 
 DUMP="$ROOT/documents/KPPMainAppV2_1_test_crash_Dec_06_15.09.03_2026.txt"
-echo dump > "$DUMP"
+echo dump > "$DUMP"; echo dump > "${DUMP%.txt}.tgz"; mkdir -p "${DUMP%.txt}.sdr"
 KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh --no-eject >"$E/out/deploy.txt"
 luajit tests/e2e/prepare.lua "$ROOT"
 for d in koreader koreader-kids; do cp tests/e2e/2-zz-e2e.lua "$ROOT/$d/patches/"; done
@@ -39,7 +39,7 @@ cd "$REPO"
 
 fail=0
 check() { if grep -q -- "$1" "$E/out/log.txt"; then echo "ok   $2"; else echo "FAIL $2"; fail=1; fi; }
-if [ -e "$DUMP" ]; then echo "FAIL deploy deletes Kindle crash dumps"; fail=1; else echo "ok   deploy deletes Kindle crash dumps"; fi
+if ls "$ROOT"/documents/KPPMainApp* >/dev/null 2>&1; then echo "FAIL deploy deletes Kindle crash dumps"; fail=1; else echo "ok   deploy deletes Kindle crash dumps"; fi
 check "run 1 mode kids" "starts in kids mode"
 check "shot exit-pin dialog Enter PIN to exit" "Exit asks for the PIN"
 check "exit-cancelled" "Cancel keeps kids mode"

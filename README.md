@@ -43,7 +43,7 @@ Backups go to `~/kindle-backups/` (set `KK_BACKUP_DIR` to change).
 Wait for the Kindle home screen after unplugging before tapping Books. The
 Kindle home app (KPPMainApp) segfaults when a launcher stops the framework on
 this firmware; this is harmless, and `deploy.sh` deletes the
-`KPPMainAppV2_*_crash_*.txt` files it leaves in the library.
+`KPPMainAppV2_*_crash_*` files (.txt, .tgz, .sdr) it leaves in the library.
 `2-start-refresh.lua` repaints KOReader 3 s after start, in case the Kindle UI
 painted over the first screen.
 
