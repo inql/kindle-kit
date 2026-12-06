@@ -161,7 +161,7 @@ KOReader wiki, "Alternative Manual Installation Method based on NickelMenu":
 Planned:
 
 - Kids: no accidental taps, kids sleep screen.
-- Adult: nicer fonts, reading stats screen, highlights export, Sudoku+ tuning (Hard, auto-notes off, continue shortcut).
+- Adult: PL/EN dictionary, nicer fonts, reading stats screen, highlights export, Sudoku+ tuning (Hard, auto-notes off, continue shortcut).
 - Device: owner sleep screen from `koreader/owner.txt`, battery saver, battery warning at 15%, help card in Polish and English.
 - OPDS server: new-books shelf and Calibre-Web sync.
 
