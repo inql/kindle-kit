@@ -8,7 +8,7 @@ KK_LABEL=KOBOeReader            # USB disk label
 KK_KO_DIR=.adds/koreader        # KOReader folder on the device; plugins go in its plugins/
 KK_REQUIRE_DIR=.kobo            # a Kobo has it before KOReader is installed
 KK_BACKUP_SUBDIR=kobo-backups   # ~/kobo-backups unless KK_BACKUP_DIR is set
-KK_PLUGINS="zenos sudokuplus ink-away"   # <name>.koplugin.zip from vendor.lock
+KK_PLUGINS="zenos sudokuplus ink-away kobo"   # <name>.koplugin.zip from vendor.lock
 
 KOBO_CONF=".kobo/Kobo/Kobo eReader.conf"
 # Keeps Nickel from adding KOReader's files (inside hidden folders) to its library.
@@ -52,6 +52,15 @@ kk_install() {
         stamp koreader "$ko"
     fi
 
+    # kobo.koplugin's user patches (startup support for its virtual paths).
+    kp="$REPO/.cache/kobo-patches.zip"
+    if ! stamp_ok kobo-patches "$kp"; then
+        echo "install kobo.koplugin patches"
+        mkdir -p "$K/$KK_KO_DIR/patches"
+        unzip -q -o "$kp" -d "$K/$KK_KO_DIR/patches/"
+        stamp kobo-patches "$kp"
+    fi
+
     # Also in copies like "Kobo eReader.conf.calibre", which a NickelMenu item may
     # copy over the live file. "Kobo eReader.conf_bck" is a backup: left alone.
     for conf in "$K/$KOBO_CONF" "$K/$KOBO_CONF".*; do
@@ -70,4 +79,6 @@ kk_check_files() {
     echo "$K/$KK_KO_DIR/settings/ZenOS/config.lua"
     echo "$K/$KK_KO_DIR/plugins/ink-away.koplugin/main.lua"
     echo "$K/$KK_KO_DIR/plugins/zenos.koplugin/main.lua"
+    echo "$K/$KK_KO_DIR/plugins/kobo.koplugin/main.lua"
+    for f in "$K/$KK_KO_DIR"/patches/*.lua; do echo "$f"; done
 }

@@ -35,6 +35,7 @@ is 'cmp -s "$E/nm-config" "$ROOT/.adds/nm/config"' "owner's NickelMenu config ke
 is 'grep -qx "menu_item:main:KOReader:cmd_spawn:quiet:exec /mnt/onboard/.adds/koreader/koreader.sh" "$ROOT/.adds/nm/koreader"' "NickelMenu entry starts KOReader"
 is '[ -x "$ROOT/.adds/koreader/koreader.sh" ]' "KOReader unzipped into .adds"
 is '[ -f "$ROOT/.adds/koreader/plugins/ink-away.koplugin/main.lua" ]' "Ink Away installed"
+is '[ -f "$ROOT/.adds/koreader/plugins/kobo.koplugin/main.lua" ] && [ -f "$ROOT/.adds/koreader/patches/2-kobo-virtual-library-startup.lua" ]' "kobo.koplugin and its patches installed"
 is '[ "$(grep -c "^ExcludeSyncFolders=" "$ROOT/.kobo/Kobo/Kobo eReader.conf")" = 1 ]' "ExcludeSyncFolders added once"
 is '[ "$(grep -c "^ExcludeSyncFolders=" "$ROOT/.kobo/Kobo/Kobo eReader.conf.komga")" = 1 ]' "ExcludeSyncFolders in the .komga copy too"
 is '! grep -q "^ExcludeSyncFolders=" "$ROOT/.kobo/Kobo/Kobo eReader.conf_bck"' "conf_bck backup left alone"
@@ -55,7 +56,8 @@ is 'KK_ROOT=$ROOT ./deploy.sh kobo-sage --check | grep -q "up to date"' "--check
 tar -xJf .cache/koreader-linux-x86_64.tar.xz -C "$E/desk"
 D=$E/desk/lib/koreader
 sed -i 's| or lfs.attributes("/usr/bin/hwdetect.sh") or lfs.attributes("/usr/bin/hwdetect")||' "$D/frontend/device.lua"
-for p in ink-away zenos sudokuplus; do cp -r "$ROOT/.adds/koreader/plugins/$p.koplugin" "$D/plugins/"; done
+for p in ink-away zenos sudokuplus kobo; do cp -r "$ROOT/.adds/koreader/plugins/$p.koplugin" "$D/plugins/"; done
+mkdir -p "$D/patches"; cp "$ROOT"/.adds/koreader/patches/*.lua "$D/patches/"
 cp "$ROOT/.adds/koreader/settings.reader.lua" "$D/"
 cp -r "$ROOT/.adds/koreader/settings" "$D/"
 sed -i "s|/mnt/onboard|$ROOT|g" "$D/settings.reader.lua"

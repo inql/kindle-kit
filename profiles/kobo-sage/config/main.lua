@@ -29,6 +29,32 @@ return {
         inkaway_palm_reject = true,
         -- With palm rejection on, a finger scrolls and turns pages ("nothing": a finger does nothing).
         inkaway_finger_mode = "navigate",
+        -- kobo.koplugin: the Kobo's own books (synced from Komga/Calibre-Web into
+        -- .kobo/kepub) as a "Kobo Library" folder. Once this table exists the plugin
+        -- no longer falls back to its defaults, so it lists them all (v0.4.1 main.lua);
+        -- only the sync values follow its Komga/Calibre-Web guide. 1 prompt, 2 silent, 3 never.
+        kobo_plugin = {
+            enable_virtual_library = true,
+            sync_reading_state = true,
+            enable_auto_sync = true,
+            enable_sync_from_kobo = true,
+            enable_sync_to_kobo = true,
+            sync_from_kobo_newer = 2,
+            sync_from_kobo_older = 3,
+            sync_to_kobo_newer = 2,
+            sync_to_kobo_older = 3,
+            paired_devices = {},
+            enable_bluetooth_auto_resume = false,
+            enable_auto_detection_polling = false,
+            disable_auto_detection_after_connect = true,
+            enable_auto_connect_polling = false,
+            disable_auto_connect_after_connect = true,
+            dismiss_widgets_on_button = true,
+            show_device_ready_notifications = true,
+            enable_drm_decryption = false,
+            drm_cache_dir = "/tmp/kobo.koplugin.cache",
+            virtual_library_cover_path = "",
+        },
     },
     gestures = {
         tap_left_bottom_corner = S.replace({ night_mode = true }),

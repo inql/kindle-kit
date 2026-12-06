@@ -5,3 +5,6 @@ KoboRoot-nickelmenu.tgz  https://github.com/pgaskin/NickelMenu/releases/download
 ink-away.koplugin.zip  https://github.com/EmirErtorer/ink-away.koplugin/releases/download/v4.7.0/ink-away.koplugin-v4.7.0.zip  6af2bc531ba13443159357d0b468759aaf8e83470d7aaf630c67cef20c5d6995
 zenos.koplugin.zip  https://github.com/xZenLabs/zen-os/releases/download/v4.4.1/zenos.koplugin.zip  4862a84158fe7fd7e75c67070e5b5258151d8f82ac4ffa84e853d5abd61f0483
 sudokuplus.koplugin.zip  https://github.com/Borisvl/sudokuplus.koplugin/releases/download/v1.2.0/sudokuplus.koplugin.zip  6d17574f6a09c36e01c77cc20efdfd0b2e0c3ee9d2e5ca545975db3d89dab038
+# kobo.koplugin: shows the Kobo's own books (.kobo/kepub, KoboReader.sqlite) as a Kobo Library folder.
+kobo.koplugin.zip  https://github.com/OGKevin/kobo.koplugin/releases/download/v0.4.1/kobo.koplugin.zip  5521515971e682def6af4060741090656e24fa7ced48fe1cba67b4f742e189bd
+kobo-patches.zip  https://github.com/OGKevin/kobo.koplugin/releases/download/v0.4.1/kobo-patches.zip  37cf532d0cf118bcff379f7a0ea74a8420c8819cab7e5b977feb8ae2e9d4705e
