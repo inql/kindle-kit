@@ -129,6 +129,8 @@ later(8, function()
             local _, res = fm().dictionary:rawSdcv({ "apteka" })
             L("dict-lookup", tostring(res ~= nil and require("rapidjson").encode(res):find("pharmacy") ~= nil))
         end)
+        local ex = G_reader_settings:readSetting("exporter") or {}
+        L("export-markdown", tostring(fm().exporter ~= nil and ex.markdown ~= nil and ex.markdown.enabled == true))
         -- Reader: the "Library" button at the top left closes the book.
         local ReaderUI = require("apps/reader/readerui")
         ReaderUI:showReader(G_reader_settings:readSetting("home_dir") .. "/Fiction/Adult Test Book - Tester.epub")
