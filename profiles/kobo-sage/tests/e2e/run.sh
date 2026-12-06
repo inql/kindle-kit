@@ -55,13 +55,19 @@ is 'KK_ROOT=$ROOT ./deploy.sh kobo-sage --check | grep -q "up to date"' "--check
 tar -xJf .cache/koreader-linux-x86_64.tar.xz -C "$E/desk"
 D=$E/desk/lib/koreader
 sed -i 's| or lfs.attributes("/usr/bin/hwdetect.sh") or lfs.attributes("/usr/bin/hwdetect")||' "$D/frontend/device.lua"
-cp -r "$ROOT/.adds/koreader/plugins/ink-away.koplugin" "$D/plugins/"
+for p in ink-away zenos sudokuplus; do cp -r "$ROOT/.adds/koreader/plugins/$p.koplugin" "$D/plugins/"; done
 cp "$ROOT/.adds/koreader/settings.reader.lua" "$D/"
+cp -r "$ROOT/.adds/koreader/settings" "$D/"
+sed -i "s|/mnt/onboard|$ROOT|g" "$D/settings.reader.lua"
+mkdir -p "$ROOT/Aso, Haro"
+sh profiles/kindle-pw3/tests/e2e/make_epub.sh "$ROOT/Aso, Haro/Test Book - Tester.epub" "Test Book"
 mkdir -p "$D/patches"; cp "$T/e2e/2-zz-e2e.lua" "$D/patches/"
 (cd "$D" && KO_HOME=$D KK_E2E_OUT=$E/out SDL_VIDEODRIVER=offscreen \
     EMULATE_READER_W=1440 EMULATE_READER_H=1920 EMULATE_READER_DPI=300 \
     timeout 120 ./koreader.sh >"$E/out/koreader.txt" 2>&1) || true
 is 'grep -q "inkaway-loaded true" "$E/out/log.txt"' "KOReader loads Ink Away"
+is 'grep -q "zenos-loaded true" "$E/out/log.txt"' "KOReader loads ZenOS"
+is '[ -f "$E/out/home.png" ]' "screenshot of the home screen"
 is 'grep -q "palm true" "$E/out/log.txt"' "Ink Away sees palm rejection on"
 if grep -a -E "stack traceback|ERROR " "$E/out/koreader.txt" | grep -v -E "MESA|dri2|^stack traceback:$" | head -5 | grep .; then
     bad "no Lua errors"

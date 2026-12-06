@@ -15,6 +15,10 @@ describe("settings.merge", function()
         assert.same({ a = 1 }, S.merge({ a = 1, b = 2 }, { b = S.DEL, c = S.DEL }))
     end)
 
+    it("drops DEL inside a table the target does not have yet", function()
+        assert.same({ g = { x = 1 } }, S.merge({}, { g = { x = 1, y = S.DEL } }))
+    end)
+
     it("puts replace() tables in whole", function()
         local out = S.merge({ g = { old = true, keep = 1 } }, { g = S.replace({ new = true }) })
         assert.same({ g = { new = true } }, out)

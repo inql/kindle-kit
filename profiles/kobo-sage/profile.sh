@@ -1,5 +1,6 @@
 # Sourced by deploy.sh. Own Kobo Sage (firmware 4.38): KOReader next to Kobo's
-# own software, started from NickelMenu, with the Ink Away pen plugin.
+# own software, started from NickelMenu, with the Kindle's adult ZenOS setup
+# and the Ink Away pen plugin.
 # Install steps follow the KOReader wiki, "Alternative Manual Installation Method
 # based on NickelMenu". deploy.sh sets $REPO, $PROFILE and $K (device root).
 # shellcheck shell=sh
@@ -7,7 +8,7 @@ KK_LABEL=KOBOeReader            # USB disk label
 KK_KO_DIR=.adds/koreader        # KOReader folder on the device; plugins go in its plugins/
 KK_REQUIRE_DIR=.kobo            # a Kobo has it before KOReader is installed
 KK_BACKUP_SUBDIR=kobo-backups   # ~/kobo-backups unless KK_BACKUP_DIR is set
-KK_PLUGINS="ink-away"           # <name>.koplugin.zip from vendor.lock
+KK_PLUGINS="zenos sudokuplus ink-away"   # <name>.koplugin.zip from vendor.lock
 
 KOBO_CONF=".kobo/Kobo/Kobo eReader.conf"
 # Keeps Nickel from adding KOReader's files (inside hidden folders) to its library.
@@ -65,5 +66,8 @@ kk_install() {
 # Lua files that must still compile after the deploy, one per line.
 kk_check_files() {
     echo "$K/$KK_KO_DIR/settings.reader.lua"
+    echo "$K/$KK_KO_DIR/settings/gestures.lua"
+    echo "$K/$KK_KO_DIR/settings/ZenOS/config.lua"
     echo "$K/$KK_KO_DIR/plugins/ink-away.koplugin/main.lua"
+    echo "$K/$KK_KO_DIR/plugins/zenos.koplugin/main.lua"
 }

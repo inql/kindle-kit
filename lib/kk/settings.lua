@@ -38,6 +38,8 @@ function M.merge(target, spec)
         elseif type(v) == "table" and not REPLACE[v] and not M.is_array(v)
                 and type(out[k]) == "table" and not M.is_array(out[k]) then
             out[k] = M.merge(out[k], v)
+        elseif type(v) == "table" and not REPLACE[v] and not M.is_array(v) and out[k] == nil then
+            out[k] = M.merge({}, v)   -- a new table: DEL inside still removes, never becomes {}
         else
             out[k] = copy(v)
         end
