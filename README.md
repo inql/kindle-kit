@@ -5,6 +5,7 @@ Tested, scripted KOReader setups for e-readers, one profile per device.
 | Profile | Device |
 |---|---|
 | `kindle-pw3` | Friend's jailbroken Kindle Paperwhite 3: an adult mode and a locked kids mode, both on ZenOS, switched in the app with a PIN |
+| `kobo-sage` | Own Kobo Sage: KOReader + NickelMenu next to Kobo's software, Ink Away pen plugin with palm rejection |
 
 ## Layout
 
@@ -65,6 +66,29 @@ down, so the patch watches its processes for 30 s and repaints 1 s after one
 exits. It also asks ZenOS to redraw its home page once it is the top window
 (ZenOS skips that redraw while another window is on top). It logs `kk-start:`
 lines to `koreader/crash.log`.
+
+## kobo-sage
+
+Own Kobo Sage (firmware 4.38): KOReader next to Kobo's own software, started
+from NickelMenu, with Ink Away for writing in books with a pen. Steps follow the
+KOReader wiki, "Alternative Manual Installation Method based on NickelMenu":
+
+- NickelMenu `KoboRoot.tgz` goes to `.kobo/`; Kobo installs it on the next
+  restart after eject. `.adds/nm/koreader` adds KOReader to the main menu.
+- `koreader-kobo` (not `kobov5`: the Sage runs the 4.x line) unzips into
+  `.adds/`, over the old copy, so settings stay.
+- `ExcludeSyncFolders` is added to `.kobo/Kobo/Kobo eReader.conf` once, so Kobo
+  does not list KOReader's files as books.
+- Ink Away: palm rejection on, a finger scrolls and turns pages (`config/main.lua`).
+- Archives install again only when their pinned hash changes (`.adds/kk/*.sha256`).
+- The backup is the whole storage except the cover cache, so Kobo's own
+  annotations (`.kobo/KoboReader.sqlite`, `markups/`) are in it. Backups go to `~/kobo-backups/`.
+
+```sh
+./deploy.sh kobo-sage --check
+./deploy.sh kobo-sage
+./profiles/kobo-sage/tests/e2e/run.sh   # fake Kobo root + desktop KOReader with Ink Away
+```
 
 ## Private files (not in git)
 

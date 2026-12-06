@@ -31,7 +31,8 @@ if [ -z "$K" ]; then
     K=$(lsblk -no MOUNTPOINT "$DEV")
     [ -n "$K" ] || { udisksctl mount -b "$DEV" >/dev/null; K=$(lsblk -no MOUNTPOINT "$DEV"); }
 fi
-[ -d "$K/$KK_KO_DIR" ] || { echo "$K has no $KK_KO_DIR/ folder." >&2; exit 1; }
+REQ=${KK_REQUIRE_DIR:-$KK_KO_DIR}   # a profile that installs KOReader names another folder
+[ -d "$K/$REQ" ] || { echo "$K has no $REQ/ folder." >&2; exit 1; }
 echo "$NAME: $K"
 
 if [ "$CHECK" = 1 ]; then

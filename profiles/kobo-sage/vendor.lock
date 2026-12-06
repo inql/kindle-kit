@@ -1,0 +1,5 @@
+# name  url  sha256   (tools/fetch.sh downloads into .cache/ and checks the hash)
+# koreader-kobo, not kobov5: the Sage runs the 4.x firmware line.
+koreader-kobo.zip  https://github.com/koreader/koreader/releases/download/v2026.07.1/koreader-kobo-v2026.07.1.zip  0f36a62ce73b12516f969e4ad7862cc06920afb03c7bd4db29a0d990bdd84b2f
+KoboRoot-nickelmenu.tgz  https://github.com/pgaskin/NickelMenu/releases/download/v0.6.0/KoboRoot.tgz  322ff9aa863860e8f5f7e0b55cae561c54bf95983b9bce1d19819d1225d064af
+ink-away.koplugin.zip  https://github.com/EmirErtorer/ink-away.koplugin/releases/download/v4.7.0/ink-away.koplugin-v4.7.0.zip  6af2bc531ba13443159357d0b468759aaf8e83470d7aaf630c67cef20c5d6995
