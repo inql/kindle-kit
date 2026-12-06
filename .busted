@@ -1,0 +1,6 @@
+return {
+    default = {
+        ROOT = { "tests/unit", "profiles" },
+        lpath = "lib/?.lua;tools/?.lua;./?.lua",
+    },
+}

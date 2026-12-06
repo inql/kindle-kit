@@ -1,0 +1,75 @@
+#!/bin/sh
+# Headless desktop KOReader + ZenOS with both setups: kids -> PIN -> adult -> kids.
+# Screenshots and log land in .cache/e2e/out. Needs: luajit, unzip, xz, zip.
+set -eu
+REPO=$(cd "$(dirname "$0")/../../../.." && pwd)
+T=profiles/kindle-pw3/tests
+cd "$REPO"
+./tools/fetch.sh >/dev/null
+E=$REPO/.cache/e2e
+rm -rf "$E"; mkdir -p "$E/root" "$E/out" "$E/tar"
+ROOT=$E/root
+PIN=4826
+
+tar -xJf .cache/koreader-linux-x86_64.tar.xz -C "$E/tar"
+mv "$E/tar/lib/koreader" "$ROOT/koreader"
+# The desktop build thinks it is a Kobo when /usr/bin/hwdetect exists (CachyOS).
+sed -i 's| or lfs.attributes("/usr/bin/hwdetect.sh") or lfs.attributes("/usr/bin/hwdetect")||' \
+    "$ROOT/koreader/frontend/device.lua"
+
+cp -r $T/fixtures/current/. "$ROOT/"
+mkdir -p "$ROOT/documents/Books/Fiction" "$ROOT/documents/Kids"
+sh $T/e2e/make_epub.sh "$ROOT/documents/Books/Fiction/Adult Test Book - Tester.epub" "Adult Test Book"
+sh $T/e2e/make_epub.sh "$ROOT/documents/Kids/Kids Book One - Tester.epub" "Kids Book One"
+sh $T/e2e/make_epub.sh "$ROOT/documents/Kids/Kids Book Two - Tester.epub" "Kids Book Two"
+echo "$PIN" > "$ROOT/koreader/kids-pin.txt"
+
+DUMP="$ROOT/documents/KPPMainAppV2_1_test_crash_Dec_06_15.09.03_2026.txt"
+echo dump > "$DUMP"; echo dump > "${DUMP%.txt}.tgz"; mkdir -p "${DUMP%.txt}.sdr"
+KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh kindle-pw3 --no-eject >"$E/out/deploy.txt"
+luajit $T/e2e/prepare.lua "$ROOT"
+for d in koreader koreader-kids; do cp $T/e2e/2-zz-e2e.lua "$ROOT/$d/patches/"; done
+
+LINK=$E/ko-active
+ln -sfn "$ROOT/koreader-kids" "$LINK"
+# A fake Kindle UI process that exits a few seconds after start (see 2-start-refresh).
+# A script's process name is its file name (a copied coreutils sleep may refuse it).
+printf '#!/bin/sh\nsleep 7\n' > "$E/blanket" && chmod +x "$E/blanket" && "$E/blanket" &
+cd "$ROOT/koreader"
+KO_HOME=$LINK KO_MODE_ROOT=$ROOT KO_MODE_LINK=$LINK KK_E2E_OUT=$E/out KK_E2E_PIN=$PIN \
+    SDL_VIDEODRIVER=offscreen EMULATE_READER_W=1072 EMULATE_READER_H=1448 EMULATE_READER_DPI=300 \
+    timeout 240 ./koreader.sh >"$E/out/koreader.txt" 2>&1 || true
+cd "$REPO"
+
+fail=0
+check() { if grep -q -- "$1" "$E/out/log.txt"; then echo "ok   $2"; else echo "FAIL $2"; fail=1; fi; }
+if ls "$ROOT"/documents/KPPMainApp* >/dev/null 2>&1; then echo "FAIL deploy deletes Kindle crash dumps"; fail=1; else echo "ok   deploy deletes Kindle crash dumps"; fi
+check "run 1 mode kids" "starts in kids mode"
+check "shot exit-pin dialog Enter PIN to exit" "Exit asks for the PIN"
+check "exit-cancelled" "Cancel keeps kids mode"
+check "shot wrong-pin" "wrong PIN does not switch"
+check "run 2 mode adult" "right PIN switches to adult"
+check "run 3 mode kids" "adult switches to kids without PIN"
+if grep -aq "Kindle UI exited: blanket - repaint" "$E/out/koreader.txt"; then echo "ok   start patch repaints when the Kindle UI exits"
+else echo "FAIL start patch repaints when the Kindle UI exits"; fail=1; fi
+if grep -aqE "kk-start: [0-9]+s resume true (reused|rebuilt)" "$E/out/koreader.txt"; then echo "ok   start patch redraws a stale home page"
+else echo "FAIL start patch redraws a stale home page"; fail=1; fi
+check "adult-sees-kids" "adult home lists the Kids folder"
+check "bedtime-locked true" "bedtime lock covers the kids screen"
+check "bedtime-tap-opened-book false" "bedtime lock blocks taps on books"
+check "bedtime-after-pin false" "PIN unlocks bedtime until it ends"
+if [ -d "$ROOT/documents/Kids" ] || [ ! -f "$ROOT/documents/Books/Kids/Kids Book One - Tester.epub" ]; then
+    echo "FAIL deploy moves documents/Kids into Books"; fail=1
+else
+    echo "ok   deploy moves documents/Kids into Books"
+fi
+check "kids-home $ROOT/documents/Books/Kids" "kids settings stay in the kids setup"
+
+if grep -a -E "stack traceback|feature failed|ERROR " "$E/out/koreader.txt" \
+        | grep -v -E "MESA|dri2|^stack traceback:$" | head -5 | grep .; then
+    echo "FAIL Lua errors in KOReader log"; fail=1
+else
+    echo "ok   no Lua errors"
+fi
+echo "screenshots: $E/out"
+exit "$fail"

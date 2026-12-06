@@ -1,0 +1,3 @@
+# name  url  sha256   (tools/fetch.sh downloads into .cache/ and checks the hash)
+zenos.koplugin.zip  https://github.com/xZenLabs/zen-os/releases/download/v4.4.1/zenos.koplugin.zip  4862a84158fe7fd7e75c67070e5b5258151d8f82ac4ffa84e853d5abd61f0483
+sudokuplus.koplugin.zip  https://github.com/Borisvl/sudokuplus.koplugin/releases/download/v1.2.0/sudokuplus.koplugin.zip  6d17574f6a09c36e01c77cc20efdfd0b2e0c3ee9d2e5ca545975db3d89dab038

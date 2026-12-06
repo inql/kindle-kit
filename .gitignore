@@ -1,0 +1,3 @@
+.cache/
+*.kk-new
+profiles/*/config/local.lua
