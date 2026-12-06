@@ -1,6 +1,6 @@
 local S = require("kk.settings")
 
--- Private values (homelab URLs) live in config/local.lua, which git ignores.
+-- Private values (the OPDS URL) live in config/local.lua, which git ignores.
 -- See config/local.example.lua.
 local here = debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or "."
 local ok, private = pcall(dofile, here .. "/local.lua")

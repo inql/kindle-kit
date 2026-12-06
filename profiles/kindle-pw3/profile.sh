@@ -1,4 +1,4 @@
-# Sourced by deploy.sh. Friend's jailbroken Kindle Paperwhite 3: adult and kids
+# Sourced by deploy.sh. Jailbroken Kindle Paperwhite 3: adult and kids
 # KOReader setups on ZenOS. deploy.sh sets $REPO, $PROFILE and $K (device root).
 # shellcheck shell=sh
 KK_LABEL=Kindle                 # USB disk label

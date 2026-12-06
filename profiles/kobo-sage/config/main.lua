@@ -1,10 +1,9 @@
--- KOReader on the Kobo Sage: the Kindle's adult ZenOS setup (profiles/kindle-pw3,
--- config/common.lua + adult.lua) without the kids parts, plus Ink Away for the pen.
--- The ZenOS values below are the ones that differ on the Kindle from a fresh ZenOS
--- 4.4.1 (diffed on desktop KOReader, 2026-12-06); the rest stays ZenOS default.
+-- KOReader on the Kobo Sage: the kindle-pw3 adult ZenOS setup (config/common.lua
+-- + adult.lua) without the kids parts, plus Ink Away for the pen. ZenOS values not
+-- listed here stay at the ZenOS 4.4.1 default.
 local S = require("kk.settings")
 
--- Private values (homelab URLs) live in config/local.lua, which git ignores.
+-- Private values (the OPDS URL) live in config/local.lua, which git ignores.
 local here = debug.getinfo(1, "S").source:match("^@(.*)/[^/]*$") or "."
 local ok, private = pcall(dofile, here .. "/local.lua")
 if not ok then private = {} end
@@ -20,19 +19,18 @@ return {
         ignore_hold_corners = true,
         full_refresh_count = 6,
         quickstart_shown_version = 209912310000,
-        -- As on the Kindle: ZenOS disables "Auto warmth and night mode" on first start
-        -- (its night schedule replaces it) and asks for a restart; and a second plugin
-        -- path made ZenOS warn that it was found more than once.
+        -- ZenOS's night schedule replaces "Auto warmth and night mode"; disabled here so
+        -- ZenOS does not disable it and ask for a restart on first start. A second
+        -- plugin path makes ZenOS warn that it was found more than once.
         plugins_disabled = S.replace({ autowarmth = true }),
         extra_plugin_paths = S.replace({}),
         -- Ink Away: palm rejection is off by default on Kobo; on, a resting hand does not draw.
         inkaway_palm_reject = true,
         -- With palm rejection on, a finger scrolls and turns pages ("nothing": a finger does nothing).
         inkaway_finger_mode = "navigate",
-        -- kobo.koplugin: the Kobo's own books (synced from Komga/Calibre-Web into
-        -- .kobo/kepub) as a "Kobo Library" folder. Once this table exists the plugin
-        -- no longer falls back to its defaults, so it lists them all (v0.4.1 main.lua);
-        -- only the sync values follow its Komga/Calibre-Web guide. 1 prompt, 2 silent, 3 never.
+        -- kobo.koplugin: the Kobo's own books (.kobo/kepub) as a "Kobo Library" folder.
+        -- The plugin uses no defaults once this table exists, so list every key.
+        -- Sync values follow its Komga/Calibre-Web guide: 1 prompt, 2 silent, 3 never.
         kobo_plugin = {
             enable_virtual_library = true,
             sync_reading_state = true,
@@ -67,8 +65,8 @@ return {
         spread_gesture = S.DEL,
     },
     zenos = {
-        -- Not the Kindle's brightness schedule: its values (10/3) are on the PW3's
-        -- 0-24 light scale, the Kobo's is 0-100.
+        -- No brightness schedule: the kindle-pw3 values (10/3) are on the PW3's 0-24
+        -- light scale, the Sage uses 0-100.
         features = { night_mode_schedule = true },
         night_mode_schedule = { night_on_h = 21 },
         browser_hide_up_folder = { lock_home_folder = "on" },
@@ -82,7 +80,7 @@ return {
                 { id = "cb_sudoku", label = "Sudoku", icon = "quick_puzzle", action = { sudokuplus_open = true } },
             }),
         },
-        -- The Kindle went through ZenOS's first-run tour already; skip it here too.
+        -- Skip ZenOS's first-run tour.
         _meta = { quickstart_completed = true, quickstart_menu_tour_pending = false,
                   quickstart_reader_tour_pending = false, quickstart_shown_for_version = "4.4.1" },
     },

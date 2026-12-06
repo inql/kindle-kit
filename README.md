@@ -4,8 +4,8 @@ Tested, scripted KOReader setups for e-readers, one profile per device.
 
 | Profile | Device |
 |---|---|
-| `kindle-pw3` | Friend's jailbroken Kindle Paperwhite 3: an adult mode and a locked kids mode, both on ZenOS, switched in the app with a PIN |
-| `kobo-sage` | Own Kobo Sage: KOReader + NickelMenu next to Kobo's software, Ink Away pen plugin with palm rejection |
+| `kindle-pw3` | Jailbroken Kindle Paperwhite 3: an adult mode and a locked kids mode, both on ZenOS, switched in the app with a PIN |
+| `kobo-sage` | Kobo Sage: KOReader + NickelMenu next to Kobo's software, Ink Away pen plugin with palm rejection |
 
 ## Layout
 
@@ -77,7 +77,7 @@ lines to `koreader/crash.log`.
 
 ## kobo-sage
 
-Own Kobo Sage (firmware 4.38): KOReader next to Kobo's own software, started
+Kobo Sage (firmware 4.38): KOReader next to Kobo's own software, started
 from NickelMenu, with Ink Away for writing in books with a pen. Steps follow the
 KOReader wiki, "Alternative Manual Installation Method based on NickelMenu":
 
@@ -100,7 +100,7 @@ KOReader wiki, "Alternative Manual Installation Method based on NickelMenu":
 
 ## Private files (not in git)
 
-- `profiles/kindle-pw3/config/local.lua`: homelab URLs, copy from `local.example.lua` next to it.
+- `profiles/<name>/config/local.lua`: OPDS URL, copy from `local.example.lua` next to it.
 - `koreader/kids-pin.txt`: the PIN digits.
 - `koreader/owner.txt`: owner name and phone for the sleep screen (planned).
 
@@ -111,5 +111,5 @@ Planned:
 - Kids: reading stars (1 per 15 min + big star per finished book), finished "Read!" badge, no accidental taps, kids sleep screen.
 - Adult: PL/EN dictionary, nicer fonts, reading stats screen, highlights export, Sudoku+ tuning (Hard, auto-notes off, continue shortcut).
 - Device: owner sleep screen from `koreader/owner.txt`, battery saver, battery warning at 15%, help card in Polish and English.
-- Homelab: new-books shelf and Calibre-Web sync, after the Calibre-Web-NextGen migration (separate project).
+- OPDS server: new-books shelf and Calibre-Web sync.
 - News (adult): 3-5 RSS feeds via KOReader News downloader or ZenOS QuickRSS; a Controls button downloads into a News folder and turns Wi-Fi off. Feed list is private (config/local.lua).

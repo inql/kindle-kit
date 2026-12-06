@@ -7,7 +7,7 @@ return {
         start_with = "filemanager",
         lock_home_folder = true,
         ignore_hold_corners = true,
-        extra_plugin_paths = S.replace({}),   -- a symlinked KO_HOME made ZenOS load twice
+        extra_plugin_paths = S.replace({}),   -- else a symlinked KO_HOME loads ZenOS twice
         profiles_autoexec = S.replace({}),
         full_refresh_count = 6,
         quickstart_shown_version = 209912310000,
