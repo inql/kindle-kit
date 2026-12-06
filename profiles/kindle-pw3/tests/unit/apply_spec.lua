@@ -26,7 +26,7 @@ describe("config applied to the device snapshot", function()
         end)
     end
 
-    it("adult: snapshot already matches the config", function()
+    it("adult: snapshot matches the config except the new News tab", function()
         local mode, current = load_mode("adult")
         local w = apply.wanted(current, common, mode, files)
         assert.same({}, S.diff(current.reader, w.reader))
@@ -35,7 +35,8 @@ describe("config applied to the device snapshot", function()
         for _, path in ipairs(S.diff(current.zenos, w.zenos)) do
             if path ~= "opds.default_url" then changed[#changed + 1] = path end   -- from config/local.lua
         end
-        assert.same({}, changed)
+        assert.same({ "additional_home_dirs.1", "navbar.news_action", "navbar.news_folder", "navbar.show_tabs.news",
+            "navbar.tab_order.5", "navbar.tab_order.6", "navbar.tab_order.7" }, changed)
     end)
 
     it("kids: library moves into Books, bedtime and stars are new, Storefront off", function()
