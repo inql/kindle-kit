@@ -125,7 +125,21 @@ later(8, function()
         local news = G_reader_settings:readSetting("home_dir"):gsub("/Books$", "/News")
         fc:changeToPath(news)
         L("news-folder-opens", tostring(fc.path == news))
-        fm():handleEvent(Event:new("KoModeKids")); L("asked-kids")
+        -- Reader: the "Library" button at the top left closes the book.
+        local ReaderUI = require("apps/reader/readerui")
+        ReaderUI:showReader(G_reader_settings:readSetting("home_dir") .. "/Fiction/Adult Test Book - Tester.epub")
+        later(4, function()
+            local ui = ReaderUI.instance
+            L("reader-back-shown", tostring(ui ~= nil and ui.view.view_modules.kk_back ~= nil))
+            shot("reader")
+            local Geom = require("ui/geometry")
+            UIManager:sendEvent(Event:new("Gesture", { ges = "tap", time = require("ui/time").now(),
+                pos = Geom:new{ x = Screen:scaleBySize(20), y = Screen:scaleBySize(14), w = 0, h = 0 } }))
+            later(3, function()
+                L("reader-back-closes", tostring(ReaderUI.instance == nil and fm() ~= nil))
+                fm():handleEvent(Event:new("KoModeKids")); L("asked-kids")
+            end)
+        end)
     else
         shot("kids-again")
         L("kids-home", G_reader_settings:readSetting("home_dir"))
