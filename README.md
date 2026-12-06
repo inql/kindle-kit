@@ -98,6 +98,11 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
   finished on its last page. No daily cap, never reset: the total lives in
   `kk_stars` in `settings.reader.lua`, and a smaller DB total takes no stars
   away. The ZenOS status bar shows it (item `kk_stars`). Logged as `kk-stars:`.
+- News (adult): KOReader's News downloader (Tools > News downloader > Sync
+  news feeds, needs Wi-Fi) saves articles as EPUBs into `documents/Books/News`,
+  so they show in the library. The feed list is `news_feeds` in
+  `config/local.lua`; `deploy.sh` writes it to `documents/Books/News/feed_config.lua`
+  (edit `local.lua`, not that file). Off in kids mode.
 - Statistics: `1-statistics-db.lua` fixes a setup whose settings say the stats DB
   exists (`statistics.convert_to_db`) while the file is missing or empty. It
   clears the flag so the plugin creates a fresh DB instead of showing "Cannot
