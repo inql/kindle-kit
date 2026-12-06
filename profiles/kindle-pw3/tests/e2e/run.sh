@@ -70,6 +70,11 @@ fi
 if grep -q 'plugins = { "zenos", "storefront" }' "$KK_LOCAL"; then echo "ok   choice saved in local.lua"
 else echo "FAIL choice saved in local.lua"; fail=1; fi
 nocheckf deploy2.txt "install " "second deploy installs nothing"
+if awk '/"button_order"/,/},/' "$ROOT/koreader/settings/ZenOS/config.lua" | grep -q '"stats_progress"'; then
+    echo "ok   Progress (stats) button in adult Controls"
+else
+    echo "FAIL Progress (stats) button in adult Controls"; fail=1
+fi
 if grep -q '"device_status_battery_threshold"\] = 15' "$ROOT/koreader/settings.reader.lua" \
         && grep -q '"auto_disable_wifi"\] = true' "$ROOT/koreader-kids/settings.reader.lua"; then
     echo "ok   battery warning and saver settings in both setups"
@@ -121,6 +126,7 @@ check "stars-finished 5 big true" "finished book gives 5 stars and the big star"
 check "stars-finished-again 5" "a book pays only once"
 check "stars-big-closed true" "tap closes the big star"
 check "dict-lookup true" "PL/EN dictionary: apteka -> pharmacy (adult)"
+check "stats-opens true" "Progress button event opens the reading stats (adult)"
 check "export-markdown true" "highlights export to Markdown is on (adult)"
 check "news-folder-opens true" "News tab folder opens from the adult home"
 check "reader-back-shown true" "reader shows the Library button (adult)"

@@ -131,6 +131,11 @@ later(8, function()
         end)
         local ex = G_reader_settings:readSetting("exporter") or {}
         L("export-markdown", tostring(fm().exporter ~= nil and ex.markdown ~= nil and ex.markdown.enabled == true))
+        -- What the ZenOS "Progress" button sends: the stats screen (or "no data") opens.
+        UIManager:broadcastEvent(Event:new("ShowReaderProgress"))
+        local top = UIManager._window_stack[#UIManager._window_stack].widget
+        L("stats-opens", tostring(top.dates ~= nil or (top.text or ""):find("Reading progress") ~= nil))
+        UIManager:close(top)
         -- Reader: the "Library" button at the top left closes the book.
         local ReaderUI = require("apps/reader/readerui")
         ReaderUI:showReader(G_reader_settings:readSetting("home_dir") .. "/Fiction/Adult Test Book - Tester.epub")
