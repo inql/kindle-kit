@@ -47,6 +47,8 @@ check "exit-cancelled" "Cancel keeps kids mode"
 check "shot wrong-pin" "wrong PIN does not switch"
 check "run 2 mode adult" "right PIN switches to adult"
 check "run 3 mode kids" "adult switches to kids without PIN"
+if grep -aqE "kk-start: [0-9]+s resume true (reused|rebuilt)" "$E/out/koreader.txt"; then echo "ok   start patch redraws a stale home page"
+else echo "FAIL start patch redraws a stale home page"; fail=1; fi
 check "adult-sees-kids" "adult home lists the Kids folder"
 if [ -d "$ROOT/documents/Kids" ] || [ ! -f "$ROOT/documents/Books/Kids/Kids Book One - Tester.epub" ]; then
     echo "FAIL deploy moves documents/Kids into Books"; fail=1
