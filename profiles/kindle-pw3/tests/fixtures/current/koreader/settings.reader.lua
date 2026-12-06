@@ -164,7 +164,7 @@ return {
     ["footnote_link_in_popup"] = true,
     ["footnote_popup_relative_font_size"] = 0,
     ["footnote_popup_use_book_font"] = true,
-    ["full_refresh_count"] = 6,
+    ["full_refresh_count"] = -1,
     ["ges_tap_interval_on_keyboard_ms"] = 0,
     ["highlight_dialog_position"] = "center",
     ["highlight_lighten_factor"] = 0.2,

@@ -10,6 +10,7 @@ return {
     dir = "koreader",
     reader = {
         home_dir = "/mnt/us/documents/Books",
+        full_refresh_count = -1,   -- chosen on the device: full refresh every chapter
         plugins_disabled = S.replace({ autowarmth = true }),
     },
     gestures = {
@@ -27,6 +28,7 @@ return {
         -- News: outside Books, so the all-books Library view does not list it.
         -- A home dir for ZenOS (folder lock), opened by the News tab.
         additional_home_dirs = { "/mnt/us/documents/News" },
+        night_mode_schedule = { night_on_h = 23 },   -- chosen on the device (kids: 21)
         browser_flat_view = { enabled = true },   -- Library lists all books from all folders
         navbar = {
             show_tabs = { news = true },
