@@ -1,6 +1,6 @@
 -- Point settings at the test root instead of /mnt/us and turn off desktop-only noise.
--- usage: luajit tests/e2e/prepare.lua <root>
-package.path = "device/koreader/?.lua;" .. package.path
+-- usage: luajit profiles/kindle-pw3/tests/e2e/prepare.lua <root>
+package.path = "lib/?.lua;" .. package.path
 local S = require("kk.settings")
 local root = arg[1]
 

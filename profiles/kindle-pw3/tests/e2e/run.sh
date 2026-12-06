@@ -2,7 +2,8 @@
 # Headless desktop KOReader + ZenOS with both setups: kids -> PIN -> adult -> kids.
 # Screenshots and log land in .cache/e2e/out. Needs: luajit, unzip, xz, zip.
 set -eu
-REPO=$(cd "$(dirname "$0")/../.." && pwd)
+REPO=$(cd "$(dirname "$0")/../../../.." && pwd)
+T=profiles/kindle-pw3/tests
 cd "$REPO"
 ./tools/fetch.sh >/dev/null
 E=$REPO/.cache/e2e
@@ -16,18 +17,18 @@ mv "$E/tar/lib/koreader" "$ROOT/koreader"
 sed -i 's| or lfs.attributes("/usr/bin/hwdetect.sh") or lfs.attributes("/usr/bin/hwdetect")||' \
     "$ROOT/koreader/frontend/device.lua"
 
-cp -r tests/fixtures/current/. "$ROOT/"
+cp -r $T/fixtures/current/. "$ROOT/"
 mkdir -p "$ROOT/documents/Books/Fiction" "$ROOT/documents/Kids"
-sh tests/e2e/make_epub.sh "$ROOT/documents/Books/Fiction/Adult Test Book - Tester.epub" "Adult Test Book"
-sh tests/e2e/make_epub.sh "$ROOT/documents/Kids/Kids Book One - Tester.epub" "Kids Book One"
-sh tests/e2e/make_epub.sh "$ROOT/documents/Kids/Kids Book Two - Tester.epub" "Kids Book Two"
+sh $T/e2e/make_epub.sh "$ROOT/documents/Books/Fiction/Adult Test Book - Tester.epub" "Adult Test Book"
+sh $T/e2e/make_epub.sh "$ROOT/documents/Kids/Kids Book One - Tester.epub" "Kids Book One"
+sh $T/e2e/make_epub.sh "$ROOT/documents/Kids/Kids Book Two - Tester.epub" "Kids Book Two"
 echo "$PIN" > "$ROOT/koreader/kids-pin.txt"
 
 DUMP="$ROOT/documents/KPPMainAppV2_1_test_crash_Dec_06_15.09.03_2026.txt"
 echo dump > "$DUMP"; echo dump > "${DUMP%.txt}.tgz"; mkdir -p "${DUMP%.txt}.sdr"
-KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh --no-eject >"$E/out/deploy.txt"
-luajit tests/e2e/prepare.lua "$ROOT"
-for d in koreader koreader-kids; do cp tests/e2e/2-zz-e2e.lua "$ROOT/$d/patches/"; done
+KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh kindle-pw3 --no-eject >"$E/out/deploy.txt"
+luajit $T/e2e/prepare.lua "$ROOT"
+for d in koreader koreader-kids; do cp $T/e2e/2-zz-e2e.lua "$ROOT/$d/patches/"; done
 
 LINK=$E/ko-active
 ln -sfn "$ROOT/koreader-kids" "$LINK"

@@ -1,10 +1,12 @@
 local S = require("kk.settings")
 local apply = require("apply")
 
-local common = dofile("config/common.lua")
+local PROFILE = "profiles/kindle-pw3"
+local files = dofile(PROFILE .. "/profile.lua").files
+local common = dofile(PROFILE .. "/config/common.lua")
 local function load_mode(name)
-    local mode = dofile("config/" .. name .. ".lua")
-    local dir = "tests/fixtures/current/" .. mode.dir
+    local mode = dofile(PROFILE .. "/config/" .. name .. ".lua")
+    local dir = PROFILE .. "/tests/fixtures/current/" .. mode.dir
     local current = {
         reader = S.load(dir .. "/settings.reader.lua"),
         gestures = S.load(dir .. "/settings/gestures.lua"),
@@ -17,14 +19,14 @@ describe("config applied to the device snapshot", function()
     for _, name in ipairs({ "adult", "kids" }) do
         it(name .. ": applying twice changes nothing more", function()
             local mode, current = load_mode(name)
-            local once = apply.wanted(current, common, mode)
-            assert.same(once, apply.wanted(once, common, mode))
+            local once = apply.wanted(current, common, mode, files)
+            assert.same(once, apply.wanted(once, common, mode, files))
         end)
     end
 
     it("adult: only the kids library is new", function()
         local mode, current = load_mode("adult")
-        local w = apply.wanted(current, common, mode)
+        local w = apply.wanted(current, common, mode, files)
         assert.same({}, S.diff(current.reader, w.reader))
         assert.same({}, S.diff(current.gestures, w.gestures))
         local changed = {}
@@ -36,13 +38,13 @@ describe("config applied to the device snapshot", function()
 
     it("kids: snapshot already matches the config", function()
         local mode, current = load_mode("kids")
-        local w = apply.wanted(current, common, mode)
+        local w = apply.wanted(current, common, mode, files)
         for kind, t in pairs(w) do assert.same({}, S.diff(current[kind], t), kind) end
     end)
 
     it("kids: the only way out is the PIN gesture", function()
         local mode, current = load_mode("kids")
-        local w = apply.wanted(current, common, mode)
+        local w = apply.wanted(current, common, mode, files)
         for _, sec in ipairs({ "gesture_fm", "gesture_reader" }) do
             local actions = {}
             for _, a in pairs(w.gestures[sec]) do for k in pairs(a) do actions[k] = true end end
@@ -54,7 +56,7 @@ describe("config applied to the device snapshot", function()
 
     it("adult: no corner gesture on top of the book grid", function()
         local mode, current = load_mode("adult")
-        local w = apply.wanted(current, common, mode)
+        local w = apply.wanted(current, common, mode, files)
         assert.is_nil(w.gestures.gesture_fm.two_finger_tap_top_left_corner)
         assert.is_nil(w.gestures.gesture_fm.tap_top_left_corner)
     end)
