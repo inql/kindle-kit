@@ -30,7 +30,7 @@ DUMP="$ROOT/documents/KPPMainAppV2_1_test_crash_Dec_06_15.09.03_2026.txt"
 echo dump > "$DUMP"; echo dump > "${DUMP%.txt}.tgz"; mkdir -p "${DUMP%.txt}.sdr"
 # Plugin choice: Storefront in, Sudoku+ out, saved in a test local.lua.
 export KK_LOCAL=$E/local.lua
-printf 'return {\n    news_feeds = { { "https://example.org/feed/", limit = 1 } },\n}\n' > "$KK_LOCAL"
+printf 'return {\n    owner_message = "If found: Test Owner 000",\n    news_feeds = { { "https://example.org/feed/", limit = 1 } },\n}\n' > "$KK_LOCAL"
 KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh kindle-pw3 --no-eject --with storefront --without sudokuplus \
     >"$E/out/deploy.txt"
 PLUG=$ROOT/koreader/plugins
@@ -78,6 +78,12 @@ checkf check.txt "plugin storefront (device): keep" "--check shows the plugin pl
 checkf check.txt "plugin sudokuplus (pinned): skip" "--check: saved choice keeps Sudoku+ out"
 checkf pick.txt "1 \[ \] Sudoku+" "--pick lists the optional plugins"
 checkf pick.txt "plugin sudokuplus (pinned): install" "--pick switches a plugin on"
+if grep -q "If found: Test Owner 000" "$ROOT/koreader/settings.reader.lua" \
+        && grep -q "If found: Test Owner 000" "$ROOT/koreader-kids/settings.reader.lua"; then
+    echo "ok   owner text on the sleep screen in both setups"
+else
+    echo "FAIL owner text on the sleep screen in both setups"; fail=1
+fi
 check "storefront-loaded adult true" "Storefront runs in adult"
 check "storefront-loaded kids false" "Storefront is off in kids"
 if grep -q cb_sudoku "$ROOT/koreader/settings/ZenOS/config.lua"; then echo "FAIL no Sudoku button without Sudoku+"; fail=1
