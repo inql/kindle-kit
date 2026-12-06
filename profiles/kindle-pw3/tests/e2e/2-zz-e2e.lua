@@ -60,8 +60,41 @@ if not kids then
     end)
 end
 
+-- Reading stars: fake the seconds read (the stats DB part), see 2-kids-stars.lua.
+local function stars_steps(done)
+    local stars = package.loaded["kk/stars"]
+    local secs = 0
+    stars.read_seconds = function() return secs end
+    stars.check()   -- baseline 0
+    local base = stars.total()
+    secs = 899; L("stars-at-899", stars.check())
+    secs = 900; L("stars-at-900", stars.check(), "toast", tostring(last and last.text))
+    secs = 100; L("stars-db-reset", stars.check(), "total", stars.total() - base)
+    secs = 1900; L("stars-after-reset", stars.check())
+    local item = rawget(_G, "__ZEN_UI_STATUS_ITEMS").kk_stars
+    local _, label = item.fetch()
+    L("stars-bar", label == "\xE2\x98\x85 " .. stars.total() and "ok" or tostring(label))
+    local book = G_reader_settings:readSetting("home_dir") .. "/Kids Book One - Tester.epub"
+    local before = stars.total()
+    require("ui/widget/booklist").setBookInfoCacheProperty(book, "status", "complete")
+    later(2, function()
+        shot("big-star")
+        L("stars-finished", stars.total() - before, "big", tostring(stars.big ~= nil))
+        require("ui/widget/booklist").setBookInfoCacheProperty(book, "status", "complete")
+        L("stars-finished-again", stars.total() - before)
+        stars.big:onTapClose()
+        L("stars-big-closed", tostring(stars.big == nil))
+        done()
+    end)
+end
+
 later(8, function()
     if kids and n == 1 then
+        local stars = package.loaded["kk/stars"]
+        local seen = stars.read_seconds()
+        stars.read_seconds = function() return seen + 900 end
+        stars.check()
+        L("stars-run1-total", stars.total())
         shot("kids-home")
         UIManager:broadcastEvent(Event:new("Exit"))
         later(1, function()
@@ -87,6 +120,8 @@ later(8, function()
     else
         shot("kids-again")
         L("kids-home", G_reader_settings:readSetting("home_dir"))
+        L("stars-kept", tostring(package.loaded["kk/stars"].total() >= 1))
+        stars_steps(function()
         local bedtime = package.loaded["kk/bedtime"]
         local function locked() return bedtime.lock ~= nil end
         bedtime.now = function() return 21 * 60 + 30 end
@@ -109,6 +144,7 @@ later(8, function()
                 end)
             end)
             end)
+        end)
         end)
     end
 end)

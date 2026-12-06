@@ -22,6 +22,7 @@ return {
         kk_bedtime = { from = "21:00", to = "07:00" },   -- 2-kids-bedtime.lua; the PIN unlocks
         auto_suspend_timeout_seconds = 600,
         default_highlight_action = "nothing",
+        end_document_auto_mark = true,   -- the last page marks the book finished: big star (2-kids-stars.lua)
         night_full_refresh_count = 6,
         plugins_disabled = S.replace({ autowarmth = true, sudokuplus = true }),
         screensaver_type = "cover",
@@ -45,6 +46,6 @@ return {
             button_order = { "night", "sleep" },
             show_buttons = { wifi = false, restart = false, rotate = false },
         },
-        status_bar = { left_order = { "time" }, center_order = S.replace({}), right_order = { "battery" } },
+        status_bar = { left_order = { "time" }, center_order = S.replace({ "kk_stars" }), right_order = { "battery" } },
     },
 }
