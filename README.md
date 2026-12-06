@@ -99,9 +99,10 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
   `kk_stars` in `settings.reader.lua`, and a smaller DB total takes no stars
   away. The ZenOS status bar shows it (item `kk_stars`). Logged as `kk-stars:`.
 - News (adult): KOReader's News downloader (Tools > News downloader > Sync
-  news feeds, needs Wi-Fi) saves articles as EPUBs into `documents/Books/News`,
-  so they show in the library. The feed list is `news_feeds` in
-  `config/local.lua`; `deploy.sh` writes it to `documents/Books/News/feed_config.lua`
+  news feeds, needs Wi-Fi) saves articles as EPUBs into `documents/News`,
+  which the News tab on the home screen opens (outside `Books`, so the Library
+  does not list them). The feed list is `news_feeds` in
+  `config/local.lua`; `deploy.sh` writes it to `documents/News/feed_config.lua`
   (edit `local.lua`, not that file). Off in kids mode.
 - Statistics: `1-statistics-db.lua` fixes a setup whose settings say the stats DB
   exists (`statistics.convert_to_db`) while the file is missing or empty. It
@@ -158,7 +159,6 @@ Planned:
 - Adult: PL/EN dictionary, nicer fonts, reading stats screen, highlights export, Sudoku+ tuning (Hard, auto-notes off, continue shortcut).
 - Device: owner sleep screen from `koreader/owner.txt`, battery saver, battery warning at 15%, help card in Polish and English.
 - OPDS server: new-books shelf and Calibre-Web sync.
-- News (adult): 3-5 RSS feeds via KOReader News downloader or ZenOS QuickRSS; a Controls button downloads into a News folder and turns Wi-Fi off. Feed list is private (config/local.lua).
 
 kobo-sage (later, not a priority):
 

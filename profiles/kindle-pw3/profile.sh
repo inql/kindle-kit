@@ -42,10 +42,10 @@ kk_install() {
     mkdir -p "$K/documents/Books/Kids"
 
     # News (adult): the feed list lives in config/local.lua (news_feeds), the
-    # News downloader saves into documents/Books/News (custom_dl_dir in adult.lua).
-    mkdir -p "$K/documents/Books/News"
+    # News downloader saves into documents/News (custom_dl_dir in adult.lua).
+    mkdir -p "$K/documents/News"
     if luajit "$PROFILE/news.lua" "$REPO" "${KK_LOCAL:-$PROFILE/config/local.lua}" \
-            "$K/documents/Books/News/feed_config.lua"; then
+            "$K/documents/News/feed_config.lua"; then
         echo "news feeds written"
     fi
 }

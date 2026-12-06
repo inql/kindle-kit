@@ -22,6 +22,8 @@ mkdir -p "$ROOT/documents/Books/Fiction" "$ROOT/documents/Kids"
 sh $T/e2e/make_epub.sh "$ROOT/documents/Books/Fiction/Adult Test Book - Tester.epub" "Adult Test Book"
 sh $T/e2e/make_epub.sh "$ROOT/documents/Kids/Kids Book One - Tester.epub" "Kids Book One"
 sh $T/e2e/make_epub.sh "$ROOT/documents/Kids/Kids Book Two - Tester.epub" "Kids Book Two"
+mkdir -p "$ROOT/documents/News/Feed"
+sh $T/e2e/make_epub.sh "$ROOT/documents/News/Feed/News Item - Tester.epub" "News Item"
 echo "$PIN" > "$ROOT/koreader/kids-pin.txt"
 
 DUMP="$ROOT/documents/KPPMainAppV2_1_test_crash_Dec_06_15.09.03_2026.txt"
@@ -63,12 +65,12 @@ fi
 if grep -q 'plugins = { "zenos", "storefront" }' "$KK_LOCAL"; then echo "ok   choice saved in local.lua"
 else echo "FAIL choice saved in local.lua"; fail=1; fi
 nocheckf deploy2.txt "install " "second deploy installs nothing"
-if grep -q "example.org/feed" "$ROOT/documents/Books/News/feed_config.lua" \
-        && grep -q "/documents/Books/News/" "$ROOT/koreader/settings/news_settings.lua" \
+if grep -q "example.org/feed" "$ROOT/documents/News/feed_config.lua" \
+        && grep -q "/documents/News/" "$ROOT/koreader/settings/news_settings.lua" \
         && [ ! -f "$ROOT/koreader-kids/settings/news_settings.lua" ]; then
-    echo "ok   news feeds from local.lua, adult News downloader saves into Books/News"
+    echo "ok   news feeds from local.lua, adult News downloader saves into documents/News"
 else
-    echo "FAIL news feeds from local.lua, adult News downloader saves into Books/News"; fail=1
+    echo "FAIL news feeds from local.lua, adult News downloader saves into documents/News"; fail=1
 fi
 if grep -q "changed on the device" "$PLUG/storefront.koplugin/main.lua"; then echo "ok   deploy keeps a changed device-owned plugin"
 else echo "FAIL deploy keeps a changed device-owned plugin"; fail=1; fi
@@ -101,6 +103,7 @@ check "stars-bar ok" "status bar item shows the total"
 check "stars-finished 5 big true" "finished book gives 5 stars and the big star"
 check "stars-finished-again 5" "a book pays only once"
 check "stars-big-closed true" "tap closes the big star"
+check "news-folder-opens true" "News tab folder opens from the adult home"
 check "adult-sees-kids" "adult home lists the Kids folder"
 check "bedtime-locked true" "bedtime lock covers the kids screen"
 check "bedtime-tap-opened-book false" "bedtime lock blocks taps on books"
