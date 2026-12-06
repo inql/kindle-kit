@@ -65,6 +65,11 @@ fi
 if grep -q 'plugins = { "zenos", "storefront" }' "$KK_LOCAL"; then echo "ok   choice saved in local.lua"
 else echo "FAIL choice saved in local.lua"; fail=1; fi
 nocheckf deploy2.txt "install " "second deploy installs nothing"
+if [ -f "$ROOT/koreader/data/dict/pol-eng/pol-eng.ifo" ] && [ ! -d "$ROOT/koreader-kids/data/dict/pol-eng" ]; then
+    echo "ok   dictionaries installed in the adult setup only"
+else
+    echo "FAIL dictionaries installed in the adult setup only"; fail=1
+fi
 if grep -q "example.org/feed" "$ROOT/documents/News/feed_config.lua" \
         && grep -q "/documents/News/" "$ROOT/koreader/settings/news_settings.lua" \
         && [ ! -f "$ROOT/koreader-kids/settings/news_settings.lua" ]; then
@@ -103,6 +108,7 @@ check "stars-bar ok" "status bar item shows the total"
 check "stars-finished 5 big true" "finished book gives 5 stars and the big star"
 check "stars-finished-again 5" "a book pays only once"
 check "stars-big-closed true" "tap closes the big star"
+check "dict-lookup true" "PL/EN dictionary: apteka -> pharmacy (adult)"
 check "news-folder-opens true" "News tab folder opens from the adult home"
 check "reader-back-shown true" "reader shows the Library button (adult)"
 check "reader-back-closes true" "Library button closes the book and opens the library"

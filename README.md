@@ -100,6 +100,9 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
   away. The ZenOS status bar shows it (item `kk_stars`). Logged as `kk-stars:`.
 - Reader (adult): `adult/2-reader-back.lua` shows a "‹ Library" button at the
   top left; a tap closes the book and opens the library.
+- Dictionary (adult): FreeDict English-Polish and Polish-English StarDict packs
+  (`vendor.lock`) in `koreader/data/dict`. Hold a word to look it up. Kids mode
+  has no dictionary (word selection is off there).
 - News (adult): KOReader's News downloader (Tools > News downloader > Sync
   news feeds, needs Wi-Fi) saves articles as EPUBs into `documents/News`,
   which the News tab on the home screen opens (outside `Books`, so the Library
@@ -158,7 +161,7 @@ KOReader wiki, "Alternative Manual Installation Method based on NickelMenu":
 Planned:
 
 - Kids: no accidental taps, kids sleep screen.
-- Adult: PL/EN dictionary, nicer fonts, reading stats screen, highlights export, Sudoku+ tuning (Hard, auto-notes off, continue shortcut).
+- Adult: nicer fonts, reading stats screen, highlights export, Sudoku+ tuning (Hard, auto-notes off, continue shortcut).
 - Device: owner sleep screen from `koreader/owner.txt`, battery saver, battery warning at 15%, help card in Polish and English.
 - OPDS server: new-books shelf and Calibre-Web sync.
 
