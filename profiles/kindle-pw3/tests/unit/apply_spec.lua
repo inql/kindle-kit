@@ -35,7 +35,7 @@ describe("config applied to the device snapshot", function()
         for _, path in ipairs(S.diff(current.zenos, w.zenos)) do
             if path ~= "opds.default_url" then changed[#changed + 1] = path end   -- from config/local.lua
         end
-        assert.same({ "additional_home_dirs.1", "navbar.news_action", "navbar.news_folder", "navbar.show_tabs.news",
+        assert.same({ "additional_home_dirs.1", "browser_flat_view.enabled", "navbar.news_action", "navbar.news_folder", "navbar.show_tabs.news",
             "navbar.tab_order.5", "navbar.tab_order.6", "navbar.tab_order.7" }, changed)
     end)
 
