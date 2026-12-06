@@ -1,6 +1,6 @@
-# Sourced by deploy.sh. Own Kobo Sage (firmware 4.38): KOReader next to Kobo's
-# own software, started from NickelMenu, with the Kindle's adult ZenOS setup
-# and the Ink Away pen plugin.
+# Sourced by deploy.sh. Kobo Sage (firmware 4.38): KOReader next to Kobo's own
+# software, started from NickelMenu, with the kindle-pw3 adult ZenOS setup and
+# the Ink Away pen plugin.
 # Install steps follow the KOReader wiki, "Alternative Manual Installation Method
 # based on NickelMenu". deploy.sh sets $REPO, $PROFILE and $K (device root).
 # shellcheck shell=sh

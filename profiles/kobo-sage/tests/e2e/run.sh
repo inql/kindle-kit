@@ -13,7 +13,7 @@ ROOT=$E/root
 printf '[ApplicationPreferences]\nSideloadedMode=true\n' > "$ROOT/.kobo/Kobo/Kobo eReader.conf"
 cp "$ROOT/.kobo/Kobo/Kobo eReader.conf" "$ROOT/.kobo/Kobo/Kobo eReader.conf.komga"
 cp "$ROOT/.kobo/Kobo/Kobo eReader.conf" "$ROOT/.kobo/Kobo/Kobo eReader.conf_bck"
-# NickelMenu already installed, with the owner's own menu (as on the real Sage).
+# NickelMenu already installed, with its own menu config, which the deploy must keep.
 mkdir -p "$ROOT/.adds/nm"; echo doc > "$ROOT/.adds/nm/doc"
 echo "menu_item :main :Sudoku :nickel_extras :sudoku" > "$ROOT/.adds/nm/config"
 cp "$ROOT/.adds/nm/config" "$E/nm-config"
