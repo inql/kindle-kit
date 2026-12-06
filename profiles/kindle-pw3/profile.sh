@@ -40,6 +40,14 @@ kk_install() {
         echo "WARNING: both documents/Kids and documents/Books/Kids exist. Move the books by hand." >&2
     fi
     mkdir -p "$K/documents/Books/Kids"
+
+    # News (adult): the feed list lives in config/local.lua (news_feeds), the
+    # News downloader saves into documents/Books/News (custom_dl_dir in adult.lua).
+    mkdir -p "$K/documents/Books/News"
+    if luajit "$PROFILE/news.lua" "$REPO" "${KK_LOCAL:-$PROFILE/config/local.lua}" \
+            "$K/documents/Books/News/feed_config.lua"; then
+        echo "news feeds written"
+    fi
 }
 
 # Lua files that must still compile after the deploy, one per line.

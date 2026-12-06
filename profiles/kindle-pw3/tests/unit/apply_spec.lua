@@ -43,10 +43,10 @@ describe("config applied to the device snapshot", function()
         local w = apply.wanted(current, common, mode, files)
         for kind, t in pairs(w) do
             local want = ({
-                reader = { "end_document_auto_mark", "home_dir", "kk_bedtime", "lastdir", "plugins_disabled.storefront" },
+                reader = { "end_document_auto_mark", "home_dir", "kk_bedtime", "lastdir", "plugins_disabled.newsdownloader", "plugins_disabled.storefront" },
                 zenos = { "status_bar.center_order.1" },
             })[kind] or {}
-            assert.same(want, S.diff(current[kind], t), kind)
+            assert.same(want, S.diff(current[kind] or {}, t), kind)
         end
     end)
 
@@ -83,7 +83,7 @@ describe("kindle-pw3 plugin catalog", function()
     it("defaults: ZenOS, Sudoku+ and Storefront in adult; only ZenOS in kids", function()
         local adult = load_mode("adult")
         assert.same({ autowarmth = true }, adult.reader.plugins_disabled)
-        assert.same({ autowarmth = true, sudokuplus = true, storefront = true }, load_mode("kids").reader.plugins_disabled)
+        assert.same({ autowarmth = true, newsdownloader = true, sudokuplus = true, storefront = true }, load_mode("kids").reader.plugins_disabled)
         assert.is_true(has_sudoku_button(adult))
     end)
 

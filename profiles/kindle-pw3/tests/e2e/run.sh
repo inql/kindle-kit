@@ -28,6 +28,7 @@ DUMP="$ROOT/documents/KPPMainAppV2_1_test_crash_Dec_06_15.09.03_2026.txt"
 echo dump > "$DUMP"; echo dump > "${DUMP%.txt}.tgz"; mkdir -p "${DUMP%.txt}.sdr"
 # Plugin choice: Storefront in, Sudoku+ out, saved in a test local.lua.
 export KK_LOCAL=$E/local.lua
+printf 'return {\n    news_feeds = { { "https://example.org/feed/", limit = 1 } },\n}\n' > "$KK_LOCAL"
 KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh kindle-pw3 --no-eject --with storefront --without sudokuplus \
     >"$E/out/deploy.txt"
 PLUG=$ROOT/koreader/plugins
@@ -62,6 +63,13 @@ fi
 if grep -q 'plugins = { "zenos", "storefront" }' "$KK_LOCAL"; then echo "ok   choice saved in local.lua"
 else echo "FAIL choice saved in local.lua"; fail=1; fi
 nocheckf deploy2.txt "install " "second deploy installs nothing"
+if grep -q "example.org/feed" "$ROOT/documents/Books/News/feed_config.lua" \
+        && grep -q "/documents/Books/News/" "$ROOT/koreader/settings/news_settings.lua" \
+        && [ ! -f "$ROOT/koreader-kids/settings/news_settings.lua" ]; then
+    echo "ok   news feeds from local.lua, adult News downloader saves into Books/News"
+else
+    echo "FAIL news feeds from local.lua, adult News downloader saves into Books/News"; fail=1
+fi
 if grep -q "changed on the device" "$PLUG/storefront.koplugin/main.lua"; then echo "ok   deploy keeps a changed device-owned plugin"
 else echo "FAIL deploy keeps a changed device-owned plugin"; fail=1; fi
 checkf check.txt "plugin storefront (device): keep" "--check shows the plugin plan"

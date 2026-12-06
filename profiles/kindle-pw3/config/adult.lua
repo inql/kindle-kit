@@ -22,6 +22,7 @@ return {
         pinch_gesture = S.DEL,
         spread_gesture = S.DEL,
     },
+    news = { custom_dl_dir = "/mnt/us/documents/Books/News/" },   -- feeds: news_feeds in local.lua
     zenos = {
         opds = { default_url = private.opds_url, large_covers = true },
         quick_settings = {
