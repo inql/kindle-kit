@@ -61,7 +61,7 @@ mkdir -p "$D/patches"; cp "$ROOT"/.adds/koreader/patches/*.lua "$D/patches/"
 cp "$ROOT/.adds/koreader/settings.reader.lua" "$D/"
 cp -r "$ROOT/.adds/koreader/settings" "$D/"
 sed -i "s|/mnt/onboard|$ROOT|g" "$D/settings.reader.lua"
-mkdir -p "$ROOT/Aso, Haro"
+mkdir -p "$ROOT/Aso, Haro" "$ROOT/My Notebooks" "$ROOT/Exported Annotations" "$ROOT/Exported Notebooks" "$ROOT/fonts"
 sh profiles/kindle-pw3/tests/e2e/make_epub.sh "$ROOT/Aso, Haro/Test Book - Tester.epub" "Test Book"
 mkdir -p "$D/patches"; cp "$T/e2e/2-zz-e2e.lua" "$D/patches/"
 (cd "$D" && KO_HOME=$D KK_E2E_OUT=$E/out SDL_VIDEODRIVER=offscreen \
@@ -71,6 +71,8 @@ is 'grep -q "inkaway-loaded true" "$E/out/log.txt"' "KOReader loads Ink Away"
 is 'grep -q "zenos-loaded true" "$E/out/log.txt"' "KOReader loads ZenOS"
 is '[ -f "$E/out/home.png" ]' "screenshot of the home screen"
 is 'grep -q "palm true" "$E/out/log.txt"' "Ink Away sees palm rejection on"
+is '[ "$(grep -c "^show-dir .* false$" "$E/out/log.txt")" = 4 ]' "Kobo's notebook, export and fonts folders hidden"
+is 'grep -q "^show-dir Aso, Haro true$" "$E/out/log.txt"' "book folders still shown"
 if grep -a -E "stack traceback|ERROR " "$E/out/koreader.txt" | grep -v -E "MESA|dri2|^stack traceback:$" | head -5 | grep .; then
     bad "no Lua errors"
 else
