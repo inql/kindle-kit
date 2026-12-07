@@ -19,6 +19,9 @@ return {
         profiles_autoexec = S.replace({}),
         full_refresh_count = 6,
         quickstart_shown_version = 209912310000,
+        -- Default font for books not opened yet: ships with KOReader (Bookerly-like,
+        -- full Polish). Books already opened keep their own font.
+        cre_font = "Readerly R",
         -- Battery warning while reading (built-in device status alarm).
         device_status_battery_alarm = true,
         device_status_battery_threshold = 15,
