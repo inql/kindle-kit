@@ -45,7 +45,8 @@ describe("config applied to the device snapshot", function()
         local w = apply.wanted(current, common, mode, files)
         for kind, t in pairs(w) do
             local want = ({
-                reader = { "auto_disable_wifi", "device_status_battery_alarm", "device_status_battery_threshold" },
+                reader = { "auto_disable_wifi", "device_status_battery_alarm", "device_status_battery_threshold",
+                    "screensaver_type" },
                 zenos = { "quick_settings.button_order.1", "quick_settings.button_order.2", "quick_settings.show_buttons.night" },
             })[kind] or {}
             assert.same(want, S.diff(current[kind] or {}, t), kind)

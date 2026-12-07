@@ -115,6 +115,9 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
   finished on its last page. No daily cap, never reset: the total lives in
   `kk_stars` in `settings.reader.lua`, and a smaller DB total takes no stars
   away. The ZenOS status bar shows it (item `kk_stars`). Logged as `kk-stars:`.
+  The kids sleep screen shows the total and "Good night!" (kids
+  `screensaver_type = "readingprogress"`; the patch answers the core's
+  request for the stats widget with the star page).
 - Reader (adult): `adult/2-reader-back.lua` shows a "‹ Library" button at the
   top left; a tap closes the book and opens the library.
 - Dictionary (adult): FreeDict English-Polish and Polish-English StarDict packs

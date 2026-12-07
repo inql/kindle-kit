@@ -177,7 +177,21 @@ local kids_again = {
         stars.big:onTapClose()
         L("stars-big-closed", tostring(stars.big == nil))
     end },
-    { 0, function() bedtime.now = function() return 21 * 60 + 30 end; bedtime.check() end },
+    { 0, function()
+        local Screensaver = require("ui/screensaver")
+        Screensaver:setup()
+        Screensaver:show()
+        local function has(w, name)   -- the core wraps the page when it adds the owner message
+            if type(w) ~= "table" then return false end
+            if w.name == name then return true end
+            for _, c in ipairs(w) do if has(c, name) then return true end end
+            return has(w.widget, name)
+        end
+        L("sleep-stars", tostring(has(Screensaver.screensaver_widget, "kk_sleep_stars")))
+        shot("sleep-stars")
+        Screensaver:close_widget(); Screensaver:cleanup()
+    end },
+    { 1, function() bedtime.now = function() return 21 * 60 + 30 end; bedtime.check() end },
     { 1, function()
         shot("bedtime"); L("bedtime-locked", tostring(locked()))
         tap(math.floor(Screen:getWidth() / 4), math.floor(Screen:getHeight() / 5))   -- first cover; the lock must eat it

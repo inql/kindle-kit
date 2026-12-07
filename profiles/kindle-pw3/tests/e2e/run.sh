@@ -119,6 +119,7 @@ else echo "FAIL start patch repaints when the Kindle UI exits"; fail=1; fi
 if grep -aqE "kk-start: [0-9]+s resume true (reused|rebuilt)" "$E/out/koreader.txt"; then echo "ok   start patch redraws a stale home page"
 else echo "FAIL start patch redraws a stale home page"; fail=1; fi
 check "stars-run1-total 1" "15 min of reading gives a star"
+check "sleep-stars true" "kids sleep screen shows the stars"
 check "stars-kept true" "stars survive a restart and adult mode"
 check "stars-at-899 0" "no star before 15 min"
 check "stars-at-900 1 toast .* You earned a star! (" "star toast at 15 min"
