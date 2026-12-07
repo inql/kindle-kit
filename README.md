@@ -133,6 +133,8 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
   does not list them). The feed list is `news_feeds` in
   `config/local.lua`; `deploy.sh` writes it to `documents/News/feed_config.lua`
   (edit `local.lua`, not that file). Off in kids mode.
+- Help (adult): `device/documents/Books/Pomoc - Help.html` (Polish and English),
+  copied into the library on every deploy. Edit it there.
 - Font (both): new books open in Readerly R (ships with KOReader, Bookerly-like,
   full Polish). Books already opened keep their font.
 - Battery (both setups, `config/common.lua`): warning at 15% while reading

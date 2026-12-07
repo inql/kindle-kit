@@ -102,11 +102,12 @@ local adult = {
         local seen = {}
         for _, item in ipairs(fm().file_chooser:genItemTableFromPath(home_dir()) or {}) do
             if item.path and item.path:match("/Books/Kids/?$") then L("adult-sees-kids") end
-            for _, name in ipairs({ "Adult Test Book", "Kids Book One", "News Item" }) do
+            for _, name in ipairs({ "Adult Test Book", "Kids Book One", "News Item", "Pomoc - Help" }) do
                 if item.path and item.path:find(name, 1, true) then seen[name] = true end
             end
         end
         L("library-all-books", tostring(seen["Adult Test Book"] and seen["Kids Book One"] and not seen["News Item"]))
+        L("help-in-library", tostring(seen["Pomoc - Help"] == true))
     end },
     { 0, function()
         local fc, news = fm().file_chooser, home_dir():gsub("/Books$", "/News")
