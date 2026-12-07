@@ -150,6 +150,20 @@ exits. It also asks ZenOS to redraw its home page once it is the top window
 (ZenOS skips that redraw while another window is on top). It logs `kk-start:`
 lines to `koreader/crash.log`.
 
+The unit tests and the e2e start from a snapshot of the Kindle's settings in
+`profiles/kindle-pw3/tests/fixtures/current`. Refresh it from the backup a deploy
+made, then commit it with the change it belongs to:
+
+```sh
+luajit profiles/kindle-pw3/tests/snapshot.lua ~/kindle-backups/<newest>.tgz
+git diff profiles/kindle-pw3/tests/fixtures   # read it: the repo is public
+```
+
+It copies only the 6 settings files the tests read, puts the placeholder OPDS URL
+back, points `lastfile`/`lastdir` at test books and writes nothing if any other
+URL is left. The backup is taken before a deploy, so the snapshot is the Kindle
+before that deploy.
+
 ## kobo-sage
 
 Kobo Sage (firmware 4.38): KOReader next to Kobo's own software, started

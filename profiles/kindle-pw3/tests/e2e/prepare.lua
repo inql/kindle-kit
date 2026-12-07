@@ -17,7 +17,10 @@ for _, dir in ipairs({ "koreader", "koreader-kids" }) do
         local path = root .. "/" .. dir .. "/" .. f
         local t, header = S.load(path)
         t = fix(t)
-        if f == "settings.reader.lua" then t.color_rendering = false end
+        if f == "settings.reader.lua" then
+            t.color_rendering = false
+            t.kk_stars = nil   -- the snapshot holds real progress; the star checks start at zero
+        end
         S.save(path, t, header)
     end
 end

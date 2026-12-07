@@ -27,26 +27,25 @@ describe("config applied to the device snapshot", function()
         end)
     end
 
-    it("adult: snapshot matches the config except News tab and battery settings", function()
+    -- The snapshot is the Kindle before the last deploy (tests/snapshot.lua), so the
+    -- lists below are what the last deploy and any newer change write.
+    it("adult: only the expected keys change on the device", function()
         local mode, current = load_mode("adult")
         local w = apply.wanted(current, common, mode, files)
         assert.same({ "auto_disable_wifi", "auto_suspend_timeout_seconds", "device_status_battery_alarm",
             "device_status_battery_threshold", "exporter.markdown.enabled" }, S.diff(current.reader, w.reader))
         assert.same({}, S.diff(current.gestures, w.gestures))
-        assert.same({ "additional_home_dirs.1", "browser_flat_view.enabled", "navbar.news_action", "navbar.news_folder", "navbar.show_tabs.news",
-            "navbar.tab_order.5", "navbar.tab_order.6", "navbar.tab_order.7", "quick_settings.button_order.6",
+        assert.same({ "quick_settings.button_order.6",
             "quick_settings.button_order.7", "quick_settings.button_order.8", "quick_settings.button_order.9",
             "quick_settings.show_buttons.stats_progress" }, S.diff(current.zenos, w.zenos))
     end)
 
-    it("kids: library moves into Books, bedtime and stars are new, Storefront off", function()
+    it("kids: only the expected keys change on the device", function()
         local mode, current = load_mode("kids")
         local w = apply.wanted(current, common, mode, files)
         for kind, t in pairs(w) do
             local want = ({
-                reader = { "auto_disable_wifi", "device_status_battery_alarm", "device_status_battery_threshold",
-                    "end_document_auto_mark", "home_dir", "kk_bedtime", "lastdir", "plugins_disabled.newsdownloader", "plugins_disabled.storefront" },
-                zenos = { "status_bar.center_order.1" },
+                reader = { "auto_disable_wifi", "device_status_battery_alarm", "device_status_battery_threshold" },
             })[kind] or {}
             assert.same(want, S.diff(current[kind] or {}, t), kind)
         end
