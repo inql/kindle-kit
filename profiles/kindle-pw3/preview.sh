@@ -42,11 +42,11 @@ if [ -n "${KK_PREVIEW_BOOKS:-}" ]; then
     cp -r "$KK_PREVIEW_BOOKS"/. "$ROOT/documents/Books/"
 else
     for b in "Adult Test Book" "Second Adult Book"; do
-        sh $P/tests/e2e/make_epub.sh "$ROOT/documents/Books/Fiction/$b - Tester.epub" "$b"
+        sh $P/tests/e2e/make_epub.sh "$ROOT/documents/Books/Fiction/$b - Tester.epub" "$b" 10
     done
 fi
 for b in "Kids Book One" "Kids Book Two"; do
-    sh $P/tests/e2e/make_epub.sh "$ROOT/documents/Kids/$b - Tester.epub" "$b"
+    sh $P/tests/e2e/make_epub.sh "$ROOT/documents/Kids/$b - Tester.epub" "$b" 10
 done
 sh $P/tests/e2e/make_epub.sh "$ROOT/documents/News/Feed/News Item - Tester.epub" "News Item"
 
