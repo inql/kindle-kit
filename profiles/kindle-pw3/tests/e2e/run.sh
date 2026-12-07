@@ -56,6 +56,7 @@ fail=0
 check() { if grep -q -- "$1" "$E/out/log.txt"; then echo "ok   $2"; else echo "FAIL $2"; fail=1; fi; }
 checkf() { if grep -q -- "$2" "$E/out/$1"; then echo "ok   $3"; else echo "FAIL $3"; fail=1; fi; }
 nocheckf() { if grep -q -- "$2" "$E/out/$1"; then echo "FAIL $3"; fail=1; else echo "ok   $3"; fi; }
+nocheckf log.txt "^no-button" "every scripted button press finds its button"
 checkf deploy.txt "install storefront.koplugin (device)" "deploy --with installs Storefront"
 if [ -f "$ROOT/koreader/data/dict/pol-eng/pol-eng.ifo" ] && [ ! -d "$ROOT/koreader-kids/data/dict/pol-eng" ]; then
     echo "ok   dictionaries installed in the adult setup only"
