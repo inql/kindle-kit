@@ -18,16 +18,22 @@ local log = io.open(OUT .. "/log.txt", "a")
 local function L(...) log:write(table.concat({ ... }, " "), "\n"); log:flush() end
 L("run", n, "mode", kids and "kids" or "adult")
 
-local last
+-- last: the newest window shown. pad: the newest one with buttons (a PIN pad),
+-- so a toast or popup shown after the pad does not hide its buttons from press().
+local last, pad
 local orig_show = UIManager.show
-UIManager.show = function(self, w, ...) last = w; return orig_show(self, w, ...) end
+UIManager.show = function(self, w, ...)
+    last = w
+    if type(w) == "table" and w.buttons then pad = w end
+    return orig_show(self, w, ...)
+end
 local function shot(name)
     UIManager:forceRePaint()
     Screen:shot(OUT .. "/" .. n .. "-" .. name .. ".png")
-    L("shot", name, "dialog", last and tostring(last.title or last.text) or "none")
+    L("shot", name, "dialog", last and tostring(last.title or last.text or last.name) or "none")
 end
 local function press(text)
-    for _, row in ipairs(last and last.buttons or {}) do
+    for _, row in ipairs(pad and pad.buttons or {}) do
         for _, b in ipairs(row) do
             if b.text == text then b.callback(); return end
         end
@@ -35,8 +41,7 @@ local function press(text)
     L("no-button", text)
 end
 local function pin(p)
-    local d = last
-    for c in p:gmatch("%d") do last = d; press(c) end
+    for c in p:gmatch("%d") do press(c) end
 end
 local function fm() return require("apps/filemanager/filemanager").instance end
 local function later(s, fn) UIManager:scheduleIn(s, fn) end
@@ -76,7 +81,6 @@ local function home_dir() return G_reader_settings:readSetting("home_dir") end
 local function storefront() L("storefront-loaded", kids and "kids" or "adult", tostring(fm().storefront ~= nil)) end
 
 -- Kids, first start: one star, the exit PIN, then a wrong and the right PIN to adult.
-local pin_dialog
 local kids_first = {
     { 8, function()
         storefront()
@@ -90,8 +94,8 @@ local kids_first = {
     end },
     { 1, function() shot("exit-pin"); press("Cancel"); L("exit-cancelled") end },
     { 1, function() fm():handleEvent(Event:new("KoModeAdult")) end },
-    { 1, function() pin_dialog = last; pin("0000") end },
-    { 0.5, function() shot("wrong-pin"); last = pin_dialog; pin(os.getenv("KK_E2E_PIN")); L("pin-sent") end },
+    { 1, function() pin("0000") end },
+    { 0.5, function() shot("wrong-pin"); pin(os.getenv("KK_E2E_PIN")); L("pin-sent") end },
 }
 
 -- Adult: library, news, dictionary, export, stats, reader, then back to kids.
