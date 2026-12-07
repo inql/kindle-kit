@@ -38,7 +38,7 @@ echo "-- changed on the device" >> "$PLUG/storefront.koplugin/main.lua"
 KK_ROOT=$ROOT KK_BACKUP_DIR=$E/backup ./deploy.sh kindle-pw3 --no-eject >"$E/out/deploy2.txt"
 KK_ROOT=$ROOT ./deploy.sh kindle-pw3 --check >"$E/out/check.txt"
 printf '1\n\n' | KK_ROOT=$ROOT ./deploy.sh kindle-pw3 --check --pick >"$E/out/pick.txt"
-luajit $T/e2e/prepare.lua "$ROOT"
+luajit tools/preview_prepare.lua "$ROOT" /mnt/us koreader koreader-kids
 for d in koreader koreader-kids; do cp $T/e2e/2-zz-e2e.lua "$ROOT/$d/patches/"; done
 
 LINK=$E/ko-active
