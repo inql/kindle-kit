@@ -38,23 +38,36 @@ kids, PIN, adult, kids again.
 busted                            # unit tests, all profiles
 ./tools/lint.sh                   # luacheck like CI (hint if it cannot run)
 ./profiles/kindle-pw3/tests/e2e/run.sh   # desktop end-to-end run, screenshots in .cache/e2e/out
-./profiles/kindle-pw3/preview.sh kids    # try it yourself on the PC (adult or kids)
+./tools/preview.sh kindle-pw3 kids       # try it yourself on the PC (any profile, see below)
 ```
 
 Backups go to `~/kindle-backups/` for `kindle-pw3` (set `KK_BACKUP_DIR` to change).
 
-### Trying a change on the PC first (kindle-pw3)
+### Trying a change on the PC first
 
-`preview.sh` opens the real desktop KOReader (same version as the Kindle) in a
-window. It takes the settings from the newest backup in `~/kindle-backups/` (so it
-starts like the Kindle does now), deploys the current tree on top and adds test
-books. Click through both modes, the PIN (the one from the backup), news and the
-reader. Nothing touches the Kindle; files live in `.cache/preview/`.
+`tools/preview.sh <profile> [mode]` opens the real desktop KOReader (same version
+as the device) in a window at the device's screen shape. It takes the settings
+from the newest backup of that profile (`~/kindle-backups/`, `~/kobo-backups/`), so
+it starts like the device does now, deploys the current tree on top into a fake
+device root and adds test books. Nothing touches the device; files live in
+`.cache/preview/`. The settings taken from a backup are cached in
+`.cache/preview-seed/` (a Kobo backup is the whole library, so the first run reads
+it for a few minutes).
 
-- `KK_PREVIEW_BOOKS=~/Books ./profiles/kindle-pw3/preview.sh` uses your own books.
-- `KK_PREVIEW_FULL=1` opens it at full PW3 size (1072x1448), default is half size.
-- Still needs the device: e-ink refresh, the Kindle's own UI and USB, Wi-Fi,
-  battery, the sleep screen, real touch.
+```sh
+./tools/preview.sh kindle-pw3 kids   # adult (default) or kids; the PIN is the one from the backup
+./tools/preview.sh kobo-sage         # ZenOS + Ink Away as on the Sage
+```
+
+- `KK_PREVIEW_BOOKS=~/Books ./tools/preview.sh kobo-sage` uses your own books.
+- `KK_PREVIEW_FULL=1` opens it at full device size (PW3 1072x1448, Sage
+  1440x1920); default is half size, same layout.
+- `KK_PREVIEW_NO_BACKUP=1` uses the test snapshot instead of the newest backup.
+- A new profile needs a `profiles/<name>/preview.sh` hook (screen size, device
+  root, which backup files to take, test books); see the top of `tools/preview.sh`.
+- Still needs the device: e-ink refresh, the device's own UI and USB, Wi-Fi,
+  frontlight, battery, the sleep screen, real touch and the pen. On the Kobo the
+  Kobo library (kobo.koplugin) is empty, as the fake root has no Kobo database.
 
 ### Picking plugins (kindle-pw3)
 
