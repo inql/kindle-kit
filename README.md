@@ -36,6 +36,7 @@ kids, PIN, adult, kids again.
 ./deploy.sh kindle-pw3 --check    # what would change on the plugged-in Kindle
 ./deploy.sh kindle-pw3            # back up, install, check, eject (close KOReader first)
 busted                            # unit tests, all profiles
+./tools/lint.sh                   # luacheck like CI (hint if it cannot run)
 ./profiles/kindle-pw3/tests/e2e/run.sh   # desktop end-to-end run, screenshots in .cache/e2e/out
 ./profiles/kindle-pw3/preview.sh kids    # try it yourself on the PC (adult or kids)
 ```

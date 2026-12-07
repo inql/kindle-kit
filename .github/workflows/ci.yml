@@ -12,7 +12,7 @@ jobs:
           sudo luarocks install busted
           sudo luarocks install luacheck
       - name: Lint
-        run: luacheck lib tools tests profiles
+        run: ./tools/lint.sh
       - name: Unit tests
         run: busted
       - name: Desktop end-to-end
