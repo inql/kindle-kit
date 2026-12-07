@@ -2,9 +2,6 @@
 return {
     ["custom_multiswipes"] = {},
     ["gesture_fm"] = {
-        ["tap_left_bottom_corner"] = {
-            ["night_mode"] = true,
-        },
         ["hold_top_right_corner"] = {
             ["refresh_content"] = true,
         },
@@ -67,6 +64,9 @@ return {
         ["short_diagonal_swipe"] = {
             ["full_refresh"] = true,
         },
+        ["tap_left_bottom_corner"] = {
+            ["night_mode"] = true,
+        },
         ["two_finger_swipe_north"] = {
             ["increase_frontlight"] = 0,
         },
@@ -78,9 +78,6 @@ return {
         },
     },
     ["gesture_reader"] = {
-        ["tap_left_bottom_corner"] = {
-            ["night_mode"] = true,
-        },
         ["double_tap_left_side"] = {
             ["page_jmp"] = -10,
         },
@@ -169,6 +166,9 @@ return {
         },
         ["short_diagonal_swipe"] = {
             ["full_refresh"] = true,
+        },
+        ["tap_left_bottom_corner"] = {
+            ["night_mode"] = true,
         },
         ["two_finger_swipe_east"] = {
             ["toc"] = true,

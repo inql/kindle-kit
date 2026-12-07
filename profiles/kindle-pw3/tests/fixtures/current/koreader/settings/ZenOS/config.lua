@@ -1,4 +1,4 @@
--- ./settings/ZenOS/config.lua
+-- /var/tmp/ko-active/settings/ZenOS/config.lua
 return {
     ["_meta"] = {
         ["bim_fbc_migrated"] = true,
@@ -45,6 +45,8 @@ return {
             ["readtimer"] = true,
             ["ssh"] = true,
             ["statistics"] = true,
+            ["storefront"] = true,
+            ["sudokuplus"] = true,
             ["systemstat"] = true,
             ["terminal"] = true,
             ["texteditor"] = true,
@@ -80,7 +82,9 @@ return {
     ["accent_night_enabled"] = false,
     ["accent_night_opacity"] = 100,
     ["accent_opacity"] = 100,
-    ["additional_home_dirs"] = {},
+    ["additional_home_dirs"] = {
+        [1] = "/mnt/us/documents/News",
+    },
     ["annotation_viewer"] = {
         ["details"] = {
             ["author"] = "auto",
@@ -143,7 +147,7 @@ return {
         ["show_new_banner"] = true,
     },
     ["browser_flat_view"] = {
-        ["enabled"] = false,
+        ["enabled"] = true,
     },
     ["browser_folder_cover"] = {
         ["cover_mode"] = "normal",
@@ -219,6 +223,12 @@ return {
         },
         ["modules"] = {
             ["featured"] = {
+                ["default_source"] = {
+                    ["kind"] = "recent",
+                },
+                ["format_description_html"] = false,
+                ["interactive"] = true,
+                ["justify_description_text"] = false,
                 ["navigation_actions"] = {
                     [1] = "library",
                     [2] = "series",
@@ -227,9 +237,56 @@ return {
                 },
                 ["navigation_icon_size"] = 0,
                 ["navigation_icons"] = {},
+                ["progress_meta"] = {
+                    ["left"] = "percent",
+                    ["right"] = "total_pages",
+                },
+                ["show_author"] = true,
                 ["show_description"] = false,
                 ["show_navigation_labels"] = true,
+                ["show_progress"] = true,
+                ["show_series"] = true,
                 ["show_status_bar"] = false,
+                ["status_bar_bold_text"] = true,
+                ["status_bar_show_bottom_border"] = true,
+                ["text_styles"] = {
+                    ["author"] = {
+                        ["bold"] = false,
+                        ["font_face"] = "default",
+                        ["font_size"] = 13,
+                    },
+                    ["description"] = {
+                        ["bold"] = false,
+                        ["font_face"] = "default",
+                        ["font_size"] = 16,
+                    },
+                    ["navigation"] = {
+                        ["bold"] = false,
+                        ["font_face"] = "default",
+                        ["font_size"] = 15,
+                    },
+                    ["progress"] = {
+                        ["bold"] = false,
+                        ["font_face"] = "default",
+                        ["font_size"] = 11,
+                    },
+                    ["series"] = {
+                        ["bold"] = false,
+                        ["font_face"] = "default",
+                        ["font_size"] = 9,
+                    },
+                    ["status"] = {
+                        ["bold"] = true,
+                        ["font_face"] = "default",
+                        ["font_size"] = 11,
+                    },
+                    ["title"] = {
+                        ["bold"] = true,
+                        ["font_face"] = "default",
+                        ["font_size"] = 15,
+                    },
+                },
+                ["wrap_description_text"] = false,
             },
             ["stats_triplet"] = {
                 ["automatic_font_size"] = true,
@@ -324,7 +381,7 @@ return {
         ["reader_flash_cbz"] = true,
         ["reader_references"] = true,
         ["reader_status_bar_margins"] = true,
-        ["reader_themes"] = false,
+        ["reader_themes"] = true,
         ["reader_top_status_bar"] = true,
         ["restore_library_view"] = false,
         ["search"] = true,
@@ -495,8 +552,8 @@ return {
         ["layout_version"] = 2,
         ["manga_action"] = "rakuyomi",
         ["manga_folder"] = "",
-        ["news_action"] = "quickrss",
-        ["news_folder"] = "",
+        ["news_action"] = "folder",
+        ["news_folder"] = "/mnt/us/documents/News",
         ["outlined_color"] = {
             [1] = 0,
             [2] = 0,
@@ -520,7 +577,7 @@ return {
             ["languages"] = false,
             ["manga"] = false,
             ["menu"] = false,
-            ["news"] = false,
+            ["news"] = true,
             ["page_left"] = false,
             ["page_right"] = false,
             ["search"] = false,
@@ -535,8 +592,9 @@ return {
             [2] = "authors",
             [3] = "series",
             [4] = "home",
-            [5] = "continue",
-            [6] = "favorites",
+            [5] = "news",
+            [6] = "continue",
+            [7] = "favorites",
         },
         ["underline_above"] = false,
     },
@@ -632,7 +690,8 @@ return {
             ["calibre"] = false,
             ["calibre_search"] = false,
             ["casualchess"] = false,
-            ["cb_1"] = false,
+            ["cb_kids"] = true,
+            ["cb_sudoku"] = true,
             ["chess"] = false,
             ["cloud"] = false,
             ["connections"] = false,
@@ -680,6 +739,7 @@ return {
     ["rakuyomi"] = {
         ["exclude_from_home"] = false,
         ["open_on_manga_exit"] = false,
+        ["recent_series"] = {},
         ["return_to_chapter_list_on_exit"] = false,
     },
     ["reader_bottom_swipe"] = {
@@ -688,6 +748,24 @@ return {
     },
     ["reader_controls"] = {
         ["annotations_merged"] = true,
+        ["book_info"] = {
+            ["enabled"] = {
+                ["pages"] = true,
+                ["pages_today"] = false,
+                ["progress"] = true,
+                ["read_time"] = true,
+                ["time_remaining"] = true,
+                ["time_today"] = false,
+            },
+            ["order"] = {
+                [1] = "read_time",
+                [2] = "time_remaining",
+                [3] = "pages_today",
+                [4] = "time_today",
+                [5] = "pages",
+                [6] = "progress",
+            },
+        },
         ["book_info_actions"] = true,
         ["book_switcher_added"] = true,
         ["buttons_initialized"] = true,

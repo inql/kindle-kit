@@ -14,6 +14,7 @@ return {
             adult = function(mode)
                 local qs = mode.zenos.quick_settings
                 table.insert(qs.button_order, "cb_sudoku")
+                qs.show_buttons.cb_sudoku = true
                 table.insert(qs.custom_buttons,
                     { id = "cb_sudoku", label = "Sudoku", icon = "quick_puzzle", action = { sudokuplus_open = true } })
             end,

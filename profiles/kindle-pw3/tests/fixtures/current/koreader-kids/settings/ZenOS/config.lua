@@ -1,4 +1,4 @@
--- ./settings/ZenOS/config.lua
+-- /var/tmp/ko-active/settings/ZenOS/config.lua
 return {
     ["_meta"] = {
         ["bim_fbc_migrated"] = true,
@@ -45,6 +45,8 @@ return {
             ["readtimer"] = true,
             ["ssh"] = true,
             ["statistics"] = true,
+            ["storefront"] = true,
+            ["sudokuplus"] = true,
             ["systemstat"] = true,
             ["terminal"] = true,
             ["texteditor"] = true,
@@ -80,8 +82,7 @@ return {
     ["accent_night_enabled"] = false,
     ["accent_night_opacity"] = 100,
     ["accent_opacity"] = 100,
-    ["additional_home_dirs"] = {
-    },
+    ["additional_home_dirs"] = {},
     ["annotation_viewer"] = {
         ["details"] = {
             ["author"] = "auto",
@@ -227,8 +228,7 @@ return {
                     [4] = "home",
                 },
                 ["navigation_icon_size"] = 0,
-                ["navigation_icons"] = {
-                },
+                ["navigation_icons"] = {},
                 ["show_description"] = false,
                 ["show_navigation_labels"] = true,
                 ["show_status_bar"] = false,
@@ -252,11 +252,9 @@ return {
             ["strip"] = {
                 ["center_books"] = false,
                 ["controls"] = {
-                    ["custom_buttons"] = {
-                    },
+                    ["custom_buttons"] = {},
                     ["enabled"] = true,
-                    ["labels"] = {
-                    },
+                    ["labels"] = {},
                     ["order"] = {
                         [1] = "page_left",
                         [2] = "next_series",
@@ -338,47 +336,30 @@ return {
         ["zen_mode"] = true,
         ["zen_opds"] = true,
     },
-    ["folder_cover_paths"] = {
-    },
-    ["folder_display_mode"] = {
-    },
-    ["folder_sort"] = {
-    },
+    ["folder_cover_paths"] = {},
+    ["folder_display_mode"] = {},
+    ["folder_sort"] = {},
     ["group_view"] = {
         ["authors_collate"] = "authors",
         ["detail_collate"] = {
-            ["authors"] = {
-            },
-            ["languages"] = {
-            },
-            ["series"] = {
-            },
-            ["tags"] = {
-            },
-            ["to_be_read"] = {
-            },
+            ["authors"] = {},
+            ["languages"] = {},
+            ["series"] = {},
+            ["tags"] = {},
+            ["to_be_read"] = {},
         },
         ["detail_display_mode"] = {
-            ["authors"] = {
-            },
-            ["languages"] = {
-            },
-            ["series"] = {
-            },
-            ["tags"] = {
-            },
+            ["authors"] = {},
+            ["languages"] = {},
+            ["series"] = {},
+            ["tags"] = {},
         },
         ["detail_reverse"] = {
-            ["authors"] = {
-            },
-            ["languages"] = {
-            },
-            ["series"] = {
-            },
-            ["tags"] = {
-            },
-            ["to_be_read"] = {
-            },
+            ["authors"] = {},
+            ["languages"] = {},
+            ["series"] = {},
+            ["tags"] = {},
+            ["to_be_read"] = {},
         },
         ["display_mode"] = {
             ["authors"] = "list_image_meta",
@@ -407,22 +388,18 @@ return {
             ["reverse"] = false,
         },
     },
-    ["hid_keys"] = {
-    },
+    ["hid_keys"] = {},
     ["highlight_lookup"] = {
         ["allow_unknown_items"] = false,
-        ["color_codes"] = {
-        },
-        ["color_names"] = {
-        },
+        ["color_codes"] = {},
+        ["color_names"] = {},
         ["show_ai_assistant"] = true,
         ["show_aidictionary"] = true,
         ["show_koassistant"] = true,
         ["show_labels"] = false,
         ["show_wikipedia"] = false,
         ["show_xray"] = true,
-        ["submenu_enabled"] = {
-        },
+        ["submenu_enabled"] = {},
         ["submenu_order"] = {
             [1] = "style",
             [2] = "color",
@@ -569,8 +546,7 @@ return {
     ["opds"] = {
         ["default_url"] = "",
         ["display_mode"] = "mosaic",
-        ["downloaded"] = {
-        },
+        ["downloaded"] = {},
         ["large_covers"] = false,
     },
     ["page_browser"] = {
@@ -610,8 +586,7 @@ return {
             [1] = "night",
             [2] = "sleep",
         },
-        ["custom_buttons"] = {
-        },
+        ["custom_buttons"] = {},
         ["flip_lh_rh_icon"] = false,
         ["gyro_icon"] = "quick_rotate",
         ["gyro_label"] = "",
@@ -682,8 +657,7 @@ return {
         ["return_to_chapter_list_on_exit"] = false,
     },
     ["reader_bottom_swipe"] = {
-        ["entries"] = {
-        },
+        ["entries"] = {},
         ["next_id"] = 0,
     },
     ["reader_controls"] = {
@@ -803,8 +777,7 @@ return {
         ["use_book_font"] = true,
     },
     ["reader_themes"] = {
-        ["custom"] = {
-        },
+        ["custom"] = {},
         ["dark_mode"] = "dark_warm_gray",
         ["light_mode"] = "default",
     },
@@ -819,8 +792,7 @@ return {
         ["font_face"] = "default",
         ["font_size"] = 14,
         ["hide_in_cbz"] = true,
-        ["left_order"] = {
-        },
+        ["left_order"] = {},
         ["page_count_scope"] = "book",
         ["page_separator"] = "slash",
         ["right_order"] = {
@@ -837,6 +809,7 @@ return {
     ["status_bar"] = {
         ["bold_text"] = false,
         ["center_order"] = {
+            [1] = "kk_stars",
         },
         ["colored"] = false,
         ["custom_separator"] = "  ",

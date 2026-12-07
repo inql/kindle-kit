@@ -40,7 +40,7 @@ return {
         opds = { default_url = private.opds_url, large_covers = true },
         quick_settings = {
             button_order = { "cb_kids", "wifi", "night", "restart", "sleep", "stats_progress", "zen_settings", "opds" },   -- plugins.lua adds cb_sudoku
-            show_buttons = { rotate = false, opds = true, zen_settings = true, stats_progress = true },
+            show_buttons = { rotate = false, opds = true, zen_settings = true, stats_progress = true, cb_sudoku = S.DEL },   -- plugins.lua
             custom_buttons = S.replace({
                 { id = "cb_kids", label = "Kids", icon = "book_open", action = { ko_mode_kids = true } },
             }),
