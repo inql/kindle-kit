@@ -32,7 +32,7 @@ describe("config applied to the device snapshot", function()
     it("adult: only the expected keys change on the device", function()
         local mode, current = load_mode("adult")
         local w = apply.wanted(current, common, mode, files)
-        assert.same({ "auto_disable_wifi", "auto_suspend_timeout_seconds", "device_status_battery_alarm",
+        assert.same({ "auto_disable_wifi", "auto_suspend_timeout_seconds", "cre_font", "device_status_battery_alarm",
             "device_status_battery_threshold", "exporter.markdown.enabled" }, S.diff(current.reader, w.reader))
         assert.same({}, S.diff(current.gestures, w.gestures))
         assert.same({ "quick_settings.button_order.6",
@@ -45,7 +45,7 @@ describe("config applied to the device snapshot", function()
         local w = apply.wanted(current, common, mode, files)
         for kind, t in pairs(w) do
             local want = ({
-                reader = { "auto_disable_wifi", "device_status_battery_alarm", "device_status_battery_threshold",
+                reader = { "auto_disable_wifi", "cre_font", "device_status_battery_alarm", "device_status_battery_threshold",
                     "screensaver_type" },
                 zenos = { "quick_settings.button_order.1", "quick_settings.button_order.2", "quick_settings.show_buttons.night" },
             })[kind] or {}

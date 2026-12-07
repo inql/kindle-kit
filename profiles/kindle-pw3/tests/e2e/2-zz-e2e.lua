@@ -135,6 +135,7 @@ local adult = {
     { 4, function()
         local ui = ReaderUI.instance
         L("reader-back-shown", tostring(ui ~= nil and ui.view.view_modules.kk_back ~= nil))
+        L("reader-font", tostring(ui and ui.font and ui.font.font_face))
         shot("reader")
         tap(Screen:scaleBySize(20), Screen:scaleBySize(14))
     end },

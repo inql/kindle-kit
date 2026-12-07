@@ -133,6 +133,8 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
   does not list them). The feed list is `news_feeds` in
   `config/local.lua`; `deploy.sh` writes it to `documents/News/feed_config.lua`
   (edit `local.lua`, not that file). Off in kids mode.
+- Font (both): new books open in Readerly R (ships with KOReader, Bookerly-like,
+  full Polish). Books already opened keep their font.
 - Battery (both setups, `config/common.lua`): warning at 15% while reading
   (KOReader's device status alarm), sleep after 10 idle minutes, Wi-Fi off
   when idle (`auto_disable_wifi`).

@@ -75,6 +75,13 @@ if awk '/"button_order"/,/},/' "$ROOT/koreader/settings/ZenOS/config.lua" | grep
 else
     echo "FAIL Progress (stats) button in adult Controls"; fail=1
 fi
+if grep -q '"cre_font"\] = "Readerly R"' "$ROOT/koreader/settings.reader.lua" \
+        && grep -q '"cre_font"\] = "Readerly R"' "$ROOT/koreader-kids/settings.reader.lua" \
+        && [ -f "$ROOT/koreader/fonts/readerly/Readerly_R-Regular.ttf" ]; then
+    echo "ok   default font Readerly R in both setups, font present"
+else
+    echo "FAIL default font Readerly R in both setups, font present"; fail=1
+fi
 if grep -q '"device_status_battery_threshold"\] = 15' "$ROOT/koreader/settings.reader.lua" \
         && grep -q '"auto_disable_wifi"\] = true' "$ROOT/koreader-kids/settings.reader.lua"; then
     echo "ok   battery warning and saver settings in both setups"
@@ -133,6 +140,7 @@ check "dict-lookup true" "PL/EN dictionary: apteka -> pharmacy (adult)"
 check "stats-opens true" "Progress button event opens the reading stats (adult)"
 check "export-markdown true" "highlights export to Markdown is on (adult)"
 check "news-folder-opens true" "News tab folder opens from the adult home"
+check "reader-font Readerly R" "a new book opens in Readerly R (adult)"
 check "reader-back-shown true" "reader shows the Library button (adult)"
 check "reader-back-closes true" "Library button closes the book and opens the library"
 check "library-all-books true" "Library lists books from all folders, no news"
