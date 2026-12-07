@@ -37,9 +37,23 @@ kids, PIN, adult, kids again.
 ./deploy.sh kindle-pw3            # back up, install, check, eject (close KOReader first)
 busted                            # unit tests, all profiles
 ./profiles/kindle-pw3/tests/e2e/run.sh   # desktop end-to-end run, screenshots in .cache/e2e/out
+./profiles/kindle-pw3/preview.sh kids    # try it yourself on the PC (adult or kids)
 ```
 
 Backups go to `~/kindle-backups/` for `kindle-pw3` (set `KK_BACKUP_DIR` to change).
+
+### Trying a change on the PC first (kindle-pw3)
+
+`preview.sh` opens the real desktop KOReader (same version as the Kindle) in a
+window. It takes the settings from the newest backup in `~/kindle-backups/` (so it
+starts like the Kindle does now), deploys the current tree on top and adds test
+books. Click through both modes, the PIN (the one from the backup), news and the
+reader. Nothing touches the Kindle; files live in `.cache/preview/`.
+
+- `KK_PREVIEW_BOOKS=~/Books ./profiles/kindle-pw3/preview.sh` uses your own books.
+- `KK_PREVIEW_FULL=1` opens it at full PW3 size (1072x1448), default is half size.
+- Still needs the device: e-ink refresh, the Kindle's own UI and USB, Wi-Fi,
+  battery, the sleep screen, real touch.
 
 ### Picking plugins (kindle-pw3)
 
