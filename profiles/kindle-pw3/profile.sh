@@ -40,6 +40,9 @@ kk_install() {
     elif [ -d "$K/documents/Kids" ]; then
         echo "WARNING: both documents/Kids and documents/Books/Kids exist. Move the books by hand." >&2
     fi
+    # Help card (adult library), rewritten on every deploy.
+    mkdir -p "$K/documents/Books"
+    cp "$PROFILE"/device/documents/Books/*.html "$K/documents/Books/"
     mkdir -p "$K/documents/Books/Kids"
 
     # Dictionaries (adult): FreeDict PL/EN StarDict packs, reinstalled when the pin changes.
