@@ -77,7 +77,7 @@ function M.disabled(catalog, picked, mode)
     return out
 end
 
--- Let each picked plugin change a setup's config (mode table from config/<mode>.lua).
+-- Let each picked plugin change a setup's config (the table from the profile's config/<setup>.lua).
 function M.configure(catalog, picked, mode_name, mode)
     for _, p in ipairs(catalog) do
         local fn = picked[p.id] and p.config and p.config[mode_name]

@@ -1,9 +1,8 @@
-# Sourced by deploy.sh. Jailbroken Kindle Paperwhite 3: adult and kids
-# KOReader setups on ZenOS. deploy.sh sets $REPO, $PROFILE and $K (device root).
+# Sourced by deploy.sh and tools/preview.sh. Jailbroken Kindle Paperwhite 3:
+# adult and kids KOReader setups on ZenOS (profile.lua), switched with a PIN.
+# deploy.sh sets $REPO, $PROFILE and $K (device root).
 # shellcheck shell=sh
-KK_LABEL=Kindle                 # USB disk label
-KK_KO_DIR=koreader              # KOReader folder on the device; plugins go in its plugins/
-KK_BACKUP_SUBDIR=kindle-backups # ~/kindle-backups unless KK_BACKUP_DIR is set
+. "$REPO/platforms/kindle/platform.sh"
 # Plugins: plugins.lua (catalog and picker, see tools/plugins.lua).
 
 kk_preflight() {
@@ -27,9 +26,6 @@ kk_install() {
     mkdir -p "$K/koreader/kk"
     cp "$REPO"/lib/kk/*.lua "$K/koreader/kk/"
     cp "$PROFILE"/device/documents/*.sh "$K/documents/"
-    # The Kindle home app crashes when a launcher stops the framework and leaves
-    # a crash summary (.txt, .tgz, .sdr) in the library. The .txt is in the backup above.
-    rm -rf "$K"/documents/KPPMainApp*_crash_*
 
     # The kids library lives inside the adult one (Books/Kids), so the adult home
     # shows it. Move it once from the old place, documents/Kids.
@@ -66,14 +62,4 @@ kk_install() {
             "$K/documents/News/feed_config.lua"; then
         echo "news feeds written"
     fi
-}
-
-# Lua files that must still compile after the deploy, one per line.
-kk_check_files() {
-    for f in "$K"/koreader/patches/*.lua "$K"/koreader-kids/patches/*.lua "$K"/koreader/kk/*.lua; do echo "$f"; done
-    for d in koreader koreader-kids; do
-        echo "$K/$d/settings.reader.lua"
-        echo "$K/$d/settings/gestures.lua"
-        echo "$K/$d/settings/ZenOS/config.lua"
-    done
 }

@@ -1,9 +1,10 @@
--- What tools/apply.lua merges for this profile: one KOReader setup.
+-- What tools/apply.lua merges for this profile: per KOReader folder, the setups
+-- (setups/<name>.lua) in order, then config/common.lua and config/<name>.lua.
 return {
-    setups = { "main" },
-    files = {
-        reader = { path = "settings.reader.lua", header = "-- we can read Lua syntax here!" },
-        gestures = { path = "settings/gestures.lua", header = "-- we can read Lua syntax here!" },
-        zenos = { path = "settings/ZenOS/config.lua", header = "-- ./settings/ZenOS/config.lua" },
+    device = {   -- paths on the Kobo, for the setups
+        books = "/mnt/onboard",   -- Kobo keeps books in the storage root
+    },
+    setups = {
+        { name = "adult", dir = ".adds/koreader", use = { "base", "adult", "pen" } },
     },
 }

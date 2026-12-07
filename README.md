@@ -12,23 +12,30 @@ Tested, scripted KOReader setups for e-readers, one profile per device.
 | Path | What |
 |---|---|
 | `deploy.sh <profile>` | Back up, install, apply, check, eject |
-| `tools/apply.lua` | Merge a profile's `config/` into a device root; `--check` lists changes only |
+| `tools/apply.lua` | Merge a profile's setups into a device root; `--check` lists changes only |
 | `tools/fetch.sh` | Download pinned files from a `vendor.lock` into `.cache/` |
 | `tools/plugins.lua` | Plugin catalog: validate, resolve the user's choice, plan per setup |
 | `lib/kk/` | Shared Lua library (settings load, merge, diff, save) |
 | `vendor.lock` | Shared test tools: desktop KOReader for the e2e runs |
 | `tests/unit` | busted specs for the shared code |
-| `profiles/<name>/profile.sh` | Device label, KOReader folder, plugins, backup list, install and check steps |
-| `profiles/<name>/profile.lua` | Setups and settings files that `apply.lua` merges |
-| `profiles/<name>/config/` | Wanted settings per setup, merged into the device files |
+| `platforms/<kindle\|kobo>/platform.sh` | USB label, KOReader folder, backup folder, install steps every device of that kind needs |
+| `setups/<name>.lua` | Device-neutral settings: `base`, `adult`, `kids`, `owner`, `font`, `battery`, `highlights`, `news`, `pen` (see `setups/README.md`) |
+| `profiles/<name>/profile.sh` | Which platform, plugins, the profile's own install steps and backup list |
+| `profiles/<name>/profile.lua` | Device paths and, per KOReader folder, the setups it uses |
+| `profiles/<name>/config/` | The profile's own values on top of the setups (`common.lua`, `<setup>.lua`) and `local.lua` |
 | `profiles/<name>/device/` | Files copied to the device as they are |
 | `profiles/<name>/vendor.lock` | Pinned plugins for that device |
 | `profiles/<name>/plugins.lua` | Plugin catalog for the picker (`kindle-pw3`; other profiles list `KK_PLUGINS` in `profile.sh`) |
 | `profiles/<name>/tests/` | Profile unit specs, e2e run, device settings snapshot |
 
-For `kindle-pw3`: `config/` has `common`, `adult`, `kids`; `device/` has the
-launchers and user patches; `tests/e2e` runs headless desktop KOReader + ZenOS:
-kids, PIN, adult, kids again.
+`tools/apply.lua` merges, per KOReader folder, the setups listed in
+`profile.lua` in order, then the profile's `config/common.lua` and
+`config/<setup>.lua` (values chosen on that device, like the PW3's 0-24
+frontlight scale). A new device: a profile with a platform line in `profile.sh`
+and a setup list in `profile.lua`.
+
+For `kindle-pw3`: `device/` has the launchers and user patches; `tests/e2e` runs
+headless desktop KOReader + ZenOS: kids, PIN, adult, kids again.
 
 ## Use
 
@@ -118,7 +125,7 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
 - Sleep screen (both): `owner_message` in `config/local.lua` (for example name
   and phone) shows near the bottom of the sleep screen. Not set: no change.
 - Bedtime (kids): `2-kids-bedtime.lua` covers the screen with "Good night!"
-  between `kk_bedtime.from` and `.to` in `config/kids.lua` (21:00-07:00) and
+  between `kk_bedtime.from` and `.to` in `setups/kids.lua` (21:00-07:00) and
   blocks all taps. The Parent button asks for the PIN, which unlocks until that
   bedtime ends. Checked every 30 s and logged as `kk-bedtime:`.
 - Stars (kids): `2-kids-stars.lua` gives one star per 15 minutes of reading
@@ -150,7 +157,7 @@ wrong tap is undone by the next deploy, which puts the pinned version back.
   copied into the library on every deploy. Edit it there.
 - Font (both): new books open in Readerly R (ships with KOReader, Bookerly-like,
   full Polish). Books already opened keep their font.
-- Battery (both setups, `config/common.lua`): warning at 15% while reading
+- Battery (both setups, `setups/battery.lua`): warning at 15% while reading
   (KOReader's device status alarm), sleep after 10 idle minutes, Wi-Fi off
   when idle (`auto_disable_wifi`).
 - Statistics: `1-statistics-db.lua` fixes a setup whose settings say the stats DB
@@ -193,11 +200,12 @@ KOReader wiki, "Alternative Manual Installation Method based on NickelMenu":
 
 - NickelMenu `KoboRoot.tgz` goes to `.kobo/`; Kobo installs it on the next
   restart after eject. `.adds/nm/koreader` adds KOReader to the main menu.
+  These Kobo steps live in `platforms/kobo/platform.sh`.
 - `koreader-kobo` (not `kobov5`: the Sage runs the 4.x line) unzips into
   `.adds/`, over the old copy, so settings stay.
 - `ExcludeSyncFolders` is added to `.kobo/Kobo/Kobo eReader.conf` once, so Kobo
   does not list KOReader's files as books.
-- Ink Away: palm rejection on, a finger scrolls and turns pages (`config/main.lua`).
+- Ink Away: palm rejection on, a finger scrolls and turns pages (`setups/pen.lua`).
 - Archives install again only when their pinned hash changes (`.adds/kk/*.sha256`).
 - The backup is the whole storage except the cover cache, so Kobo's own
   annotations (`.kobo/KoboReader.sqlite`, `markups/`) are in it. Backups go to `~/kobo-backups/`.
