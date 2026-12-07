@@ -19,12 +19,12 @@ return {
     reader = {
         home_dir = "/mnt/us/documents/Books/Kids",   -- inside the adult library, so parents see it
         lastdir = "/mnt/us/documents/Books/Kids",
+        screensaver_type = "readingprogress",   -- 2-kids-stars.lua shows the stars there
         kk_bedtime = { from = "21:00", to = "07:00" },   -- 2-kids-bedtime.lua; the PIN unlocks
         default_highlight_action = "nothing",
         end_document_auto_mark = true,   -- the last page marks the book finished: big star (2-kids-stars.lua)
         night_full_refresh_count = 6,
         plugins_disabled = S.replace({ autowarmth = true, newsdownloader = true }),   -- plus plugins.lua: all not made for kids
-        screensaver_type = "cover",
         show_hidden = false,
         show_unsupported = false,
         tap_to_follow_links = false,

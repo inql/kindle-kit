@@ -97,29 +97,35 @@ function M.check()
     return earned
 end
 
+-- A white full-screen page: big star, a bold title, then text lines.
+local function star_page(title, line, extra)
+    local text = function(s, size, bold)
+        return TextBoxWidget:new{ text = s, face = Font:getFace("cfont", size), bold = bold,
+            width = TEXT_WIDTH, alignment = "center" }
+    end
+    local group = VerticalGroup:new{
+        text(STAR, BIG_STAR_SIZE),
+        text(title, TITLE_SIZE, true),
+        VerticalSpan:new{ width = GAP },
+        text(line, TEXT_SIZE),
+    }
+    if extra then
+        table.insert(group, VerticalSpan:new{ width = GAP * 2 })
+        table.insert(group, text(extra, TEXT_SIZE))
+    end
+    return FrameContainer:new{
+        background = Blitbuffer.COLOR_WHITE, bordersize = 0, padding = 0,
+        CenterContainer:new{ dimen = Geom:new{ x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }, group },
+    }
+end
+
 local BigStar = InputContainer:extend{ name = "kk_big_star", modal = true, covers_fullscreen = true }
 
 function BigStar:init()
     self.dimen = Geom:new{ x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
     self.ges_events.TapClose = { GestureRange:new{ ges = "tap", range = self.dimen } }
-    local text = function(s, size, bold)
-        return TextBoxWidget:new{ text = s, face = Font:getFace("cfont", size), bold = bold,
-            width = TEXT_WIDTH, alignment = "center" }
-    end
-    self[1] = FrameContainer:new{
-        background = Blitbuffer.COLOR_WHITE, bordersize = 0, padding = 0,
-        CenterContainer:new{
-            dimen = self.dimen,
-            VerticalGroup:new{
-                text(STAR, BIG_STAR_SIZE),
-                text("You finished a book!", TITLE_SIZE, true),
-                VerticalSpan:new{ width = GAP },
-                text("+" .. STARS_PER_BOOK .. " stars (" .. self.total .. " total)", TEXT_SIZE),
-                VerticalSpan:new{ width = GAP * 2 },
-                text("Tap to close", TEXT_SIZE),
-            },
-        },
-    }
+    self[1] = star_page("You finished a book!",
+        "+" .. STARS_PER_BOOK .. " stars (" .. self.total .. " total)", "Tap to close")
 end
 
 function BigStar:onTapClose()
@@ -153,6 +159,26 @@ BookList.setBookInfoCacheProperty = function(file, prop, value, ...)
     local r = orig_set(file, prop, value, ...)
     if prop == "status" and value == "complete" then M.finished(file) end
     return r
+end
+
+-- Sleep screen: config/kids.lua sets screensaver_type "readingprogress", for
+-- which the core asks the statistics plugin for a widget. Answer with the stars.
+function M.sleep_page()
+    local n = state().stars
+    local page = star_page(n .. (n == 1 and " star" or " stars"), "Good night!")
+    page.name = "kk_sleep_stars"
+    return page
+end
+local Screensaver = require("ui/screensaver")
+local orig_show = Screensaver.show
+Screensaver.show = function(self, ...)
+    local stats = self.ui and self.ui.statistics
+    if not stats or self.screensaver_type ~= "readingprogress" then return orig_show(self, ...) end
+    local own = rawget(stats, "onShowReaderProgress")
+    stats.onShowReaderProgress = function() return M.sleep_page() end
+    local ok, err = pcall(orig_show, self, ...)
+    stats.onShowReaderProgress = own
+    if not ok then error(err, 0) end
 end
 
 local function tick()
