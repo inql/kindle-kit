@@ -102,6 +102,9 @@ else
 fi
 check "storefront-loaded adult true" "Storefront runs in adult"
 check "storefront-loaded kids false" "Storefront is off in kids"
+if awk '/"button_order"/,/},/' "$ROOT/koreader-kids/settings/ZenOS/config.lua" | grep -q '"night"'; then
+    echo "FAIL no Night button in the kids top menu"; fail=1
+else echo "ok   no Night button in the kids top menu"; fi
 if grep -q cb_sudoku "$ROOT/koreader/settings/ZenOS/config.lua"; then echo "FAIL no Sudoku button without Sudoku+"; fail=1
 else echo "ok   no Sudoku button without Sudoku+"; fi
 if ls "$ROOT"/documents/KPPMainApp* >/dev/null 2>&1; then echo "FAIL deploy deletes Kindle crash dumps"; fail=1; else echo "ok   deploy deletes Kindle crash dumps"; fi

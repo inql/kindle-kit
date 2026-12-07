@@ -42,8 +42,8 @@ return {
         },
         navbar = { default_tab = "books", show_tabs = only_books, tab_order = { "books" } },
         quick_settings = {
-            button_order = { "night", "sleep" },
-            show_buttons = { wifi = false, restart = false, rotate = false },
+            button_order = { "sleep" },   -- no Night: a kid could invert the screen by accident
+            show_buttons = { wifi = false, restart = false, rotate = false, night = false },
         },
         status_bar = { left_order = { "time" }, center_order = S.replace({ "kk_stars" }), right_order = { "battery" } },
     },
