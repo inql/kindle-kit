@@ -1,5 +1,7 @@
 #!/bin/sh
 # Back up, install and check a profile (profiles/<name>/) on a reader connected over USB.
+# profile.sh sources its platform (platforms/<name>/platform.sh); profile.lua
+# lists the setups (setups/*.lua) per KOReader folder, merged by tools/apply.lua.
 # Close KOReader on the reader first.
 #   ./deploy.sh kindle-pw3            deploy to the mounted reader, then eject
 #   ./deploy.sh kindle-pw3 --check    only show what would change
@@ -86,6 +88,22 @@ plugin_plan() {
     done
 }
 
+# Lua files that must still compile after the deploy, one per line: each
+# setup's settings, patches and kk/ library, and the main.lua of each plugin.
+check_files() {
+    luajit "$REPO/tools/apply.lua" "$PROFILE" --dirs | while IFS= read -r d; do
+        for f in settings.reader.lua settings/gestures.lua settings/ZenOS/config.lua; do echo "$K/$d/$f"; done
+        for f in "$K/$d"/patches/*.lua "$K/$d"/kk/*.lua; do [ ! -f "$f" ] || echo "$f"; done
+    done
+    echo "$PLAN" | while read -r id _ _ act; do
+        case $act in install|update|keep) echo "$K/$KK_KO_DIR/plugins/$id.koplugin/main.lua" ;; esac
+    done
+}
+
+# A profile.sh may define kk_preflight and kk_install; its platform defines
+# kk_platform_preflight and kk_platform_install, and one of them kk_backup_files.
+kk_preflight() { :; }
+kk_install() { :; }
 DEV=""
 K=${KK_ROOT:-}
 . "$PROFILE/profile.sh"
@@ -110,6 +128,7 @@ if [ "$CHECK" = 1 ]; then
     exit 0
 fi
 
+kk_platform_preflight
 kk_preflight
 
 BACKUP_DIR=${KK_BACKUP_DIR:-$HOME/$KK_BACKUP_SUBDIR}
@@ -118,6 +137,7 @@ B="$BACKUP_DIR/$(date +%Y%m%d-%H%M%S).tgz"
 kk_backup_files | (cd "$K" && tar -czf "$B" -T -)
 echo "Backup: $B"
 
+kk_platform_install
 kk_install
 
 # Plugins. A plugin that is not picked stays on disk and is disabled by apply.lua.
@@ -130,7 +150,7 @@ sync
 
 echo "Checking..."
 fail=0
-bad=$(kk_check_files | while IFS= read -r f; do luajit -bl "$f" >/dev/null 2>&1 || echo "BAD: $f"; done)
+bad=$(check_files | while IFS= read -r f; do luajit -bl "$f" >/dev/null 2>&1 || echo "BAD: $f"; done)
 [ -z "$bad" ] || { echo "$bad"; fail=1; }
 luajit "$REPO/tools/apply.lua" "$PROFILE" "$K" --check >/dev/null || { echo "Settings still differ after apply."; fail=1; }
 [ "$fail" = 0 ] && echo "All files OK."

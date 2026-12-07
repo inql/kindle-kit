@@ -8,4 +8,4 @@ if ! "$LC" --version >/dev/null 2>&1; then
     echo "luacheck does not run here. Try: luarocks --local --lua-version 5.4 install luacheck" >&2
     exit 2
 fi
-exec "$LC" lib tools tests profiles "$@"
+exec "$LC" lib tools tests profiles setups "$@"

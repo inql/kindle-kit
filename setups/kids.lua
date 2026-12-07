@@ -1,4 +1,8 @@
+-- The locked kids reader: ZenOS lockdown, books tab only, big covers, no way
+-- out but the PIN gesture, bedtime lock and reading stars (the kids patches).
+-- The library is dev.books/Kids, inside the adult one, so parents see it.
 local S = require("kk.settings")
+local dev = ...
 
 local only_books = {}
 for _, tab in ipairs({ "archive", "folder", "kindle", "manga", "news", "continue", "history", "favorites",
@@ -14,11 +18,9 @@ local kids_gestures = S.replace({
 })
 
 return {
-    dir = "koreader-kids",
-    marker = ".kids-mode",   -- touch <dir>/.kids-mode
     reader = {
-        home_dir = "/mnt/us/documents/Books/Kids",   -- inside the adult library, so parents see it
-        lastdir = "/mnt/us/documents/Books/Kids",
+        home_dir = dev.books .. "/Kids",
+        lastdir = dev.books .. "/Kids",
         screensaver_type = "readingprogress",   -- 2-kids-stars.lua shows the stars there
         kk_bedtime = { from = "21:00", to = "07:00" },   -- 2-kids-bedtime.lua; the PIN unlocks
         default_highlight_action = "nothing",
